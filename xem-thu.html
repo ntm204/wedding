@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tuấn Minh và Thu Thủy · 21.02.2027</title>
+<meta name="description" content="Trân trọng kính mời bạn đến chung vui cùng chúng mình, Chủ nhật 21.02.2027.">
+<meta name="theme-color" content="#6B2335">
+<meta name="robots" content="noindex">
+<!-- Bản xem thử: mở bằng trình duyệt. Thông tin mặc định, chưa có ảnh. Bản thật chạy bằng worker.js -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Tuấn Minh và Thu Thủy · 21.02.2027">
+<meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng chúng mình.">
+<meta property="og:url" content="https://xem-thu.local/">
+<meta property="og:image" content="https://xem-thu.local/og.jpg?v=0">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400&amp;family=Ephesis&amp;family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&amp;display=swap">
+<style>
+body{margin:0;background:#6B2335;-webkit-font-smoothing:antialiased;font-synthesis:none;-webkit-text-size-adjust:100%}
+p{margin:0}
+a{color:inherit}a:hover{opacity:.7}
+.dp{font-family:'Newsreader',Georgia,serif;font-weight:300;font-optical-sizing:auto;letter-spacing:-.015em;line-height:1.04;text-wrap:balance}
+.dm{font-family:'Newsreader',Georgia,serif;font-weight:400;font-optical-sizing:auto;letter-spacing:-.005em;line-height:1.3}
+.bd{font-size:15px;line-height:1.65;text-wrap:balance}
+.ln{display:block;white-space:nowrap}
+.sn{font-family:'Ephesis','Newsreader',Georgia,serif;font-weight:400;font-style:normal;letter-spacing:0;word-spacing:.14em;line-height:1.3;white-space:nowrap}
+.nw{white-space:nowrap}
+h2,p{hyphens:none}
+.num{font-family:'Newsreader',Georgia,serif;font-weight:300;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
+.sm{font-size:12px;line-height:1.5;letter-spacing:.03em;opacity:.72}
+.sc{scrollbar-width:none;overscroll-behavior:contain}.sc::-webkit-scrollbar{display:none}
+[data-scene]{--p:0;position:relative}
+.stage{position:sticky;top:0;height:844px;overflow:hidden}
+.sA{--a:clamp(0,calc(var(--p) / .42),1);--c:clamp(0,calc((var(--p) - .58) / .32),1)}
+.sD{--t:var(--q,0)}
+[data-low] [data-grain]{display:none}
+/* chữ vào ra: mỗi chỗ một ý, chỉ dùng ở vài chỗ */
+/* 1 · ngòi bút: mép mực mềm chạy theo nét chữ, một chấm mực champagne dẫn đầu rồi tan */
+.wr{position:relative;padding:0 .3em .22em;margin:0 -.3em -.22em;
+ -webkit-mask-image:linear-gradient(90deg,#000 44%,transparent 56%);mask-image:linear-gradient(90deg,#000 44%,transparent 56%);
+ -webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+ -webkit-mask-position:100% 0;mask-position:100% 0;
+ transition:-webkit-mask-position 1.9s cubic-bezier(.5,.05,.3,1),mask-position 1.9s cubic-bezier(.5,.05,.3,1)}
+[data-in] .wr{-webkit-mask-position:0 0;mask-position:0 0}
+.nib{position:absolute;top:64%;left:-30%;width:4px;height:4px;margin:-2px 0 0 -2px;background:var(--ink,#CDB28A);opacity:0;pointer-events:none}
+[data-in] .nib{animation:nib 1.9s cubic-bezier(.5,.05,.3,1) both}
+@keyframes nib{0%{left:-30%;opacity:0}22%{opacity:1}70%{opacity:1}100%{left:130%;opacity:0}}
+/* 2 · hơi thở: chữ nhỏ khép khoảng cách từ rộng về sát */
+.br{display:inline-block;opacity:0;letter-spacing:.9em;margin-right:-.9em;transition:opacity 1.2s ease,letter-spacing 1.6s cubic-bezier(.2,.7,.1,1),margin-right 1.6s cubic-bezier(.2,.7,.1,1)}
+[data-in] .br{opacity:var(--o,1);letter-spacing:0;margin-right:0}
+/* 3 · dòng ký: một vạch mảnh kéo ra từ chữ ký, như cuối một lá thư */
+.sig-rule{display:block;width:44px;height:1px;margin-top:9px;background:currentColor;opacity:.5;transform:scaleX(0);transform-origin:100% 50%;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+[data-in] .sig-rule{transform:scaleX(1)}
+.rf{opacity:0;transition:opacity .9s ease}
+[data-in] .rf{opacity:var(--o,1);transition-duration:1.2s}
+/* 4 · chữ nổi trên sóng: từng chữ nghiêng theo mép sóng rồi nằm phẳng khi sóng lặng */
+.fw{display:inline-block;transform-origin:0 100%;will-change:transform}
+/* 5 · hai dòng của hai họ: đi từ hai phía, gặp nhau ở giữa; cuộn qua thì tách ra và bay lên */
+[data-track]{--e:0;--x:0}
+.tl{display:block;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){.wr{-webkit-mask-image:none;mask-image:none}.nib{display:none}.br,.rf{transition:none!important;opacity:var(--o,1)!important;letter-spacing:0!important;margin-right:0!important}.sig-rule{transition:none!important;transform:none!important}.fw,.tl{transform:none!important;opacity:1!important}}
+
+.roll{-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+
+html,body{height:100%}
+body{overflow:hidden;display:grid;place-items:center}
+#fit{flex:none;width:390px;height:844px;overflow:hidden;position:relative;z-index:1}
+#side{position:fixed;inset:0;background:#6B2335  center / cover no-repeat}
+#side::after{content:'';position:absolute;inset:0;background:rgba(78,22,36,.8)}
+</style>
+</head>
+<body>
+<div id="side" aria-hidden="true"></div>
+<div id="fit">
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #6B2335; color: #F3EAE4; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-weight: 400">
+<div data-scroller="" class="sc" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden">
+
+<!-- ẢNH NỀN: đứng yên dưới cả thiệp, mọi section cuộn qua bên trên -->
+<div role="img" data-bg="" style="position: sticky; top: 0; width: 390px; height: 844px; margin-bottom: -844px; background: #C2ABA4  center / cover no-repeat; color: #6B2335; display: flex; align-items: center; justify-content: center; font-size: 13px; transform: scale(1.14); will-change: transform"></div>
+
+<!-- 01 · Rèm mận mép gợn sóng kéo lên, sóng giấy trồi lên -->
+<section data-scene="" data-magnet="ends" class="sA" style="height: 2400px">
+<div class="stage">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 460px; transform: translateY(calc((1 - var(--c)) * 470px))">
+<svg aria-hidden="true" width="390" height="460" viewBox="0 0 390 460" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M0 120 C 140 86, 280 168, 390 390 V460 H0 Z" fill="#F3EAE4"></path></svg>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 64px; color: #6B2335">
+<p class="dp" style="font-size: 46px"><span class="ln"><span class="fw" style="transform: translate3d(0, calc((1 - clamp(0, calc((var(--c) - 0.46) / .38), 1)) * 30px), 0) rotate(calc((1 - clamp(0, calc((var(--c) - 0.46) / .38), 1)) * 5deg))">Trân</span> <span class="fw" style="transform: translate3d(0, calc((1 - clamp(0, calc((var(--c) - 0.5) / .38), 1)) * 46px), 0) rotate(calc((1 - clamp(0, calc((var(--c) - 0.5) / .38), 1)) * 8deg))">trọng</span></span><span class="ln" style="padding-left: 76px"><span class="fw" style="transform: translate3d(0, calc((1 - clamp(0, calc((var(--c) - 0.55) / .38), 1)) * 62px), 0) rotate(calc((1 - clamp(0, calc((var(--c) - 0.55) / .38), 1)) * 9deg))">kính</span> <span class="fw" style="transform: translate3d(0, calc((1 - clamp(0, calc((var(--c) - 0.6) / .38), 1)) * 80px), 0) rotate(calc((1 - clamp(0, calc((var(--c) - 0.6) / .38), 1)) * 12deg))">mời</span></span></p>
+<p class="bd nw" style="margin-top: 16px; padding-left: 78px; opacity: clamp(0, calc((var(--c) - .8) / .2), 1); transform: translate3d(calc((1 - clamp(0, calc((var(--c) - .8) / .2), 1)) * 18px), 0, 0)">bạn đến chung vui cùng chúng mình.</p>
+</div>
+</div>
+<div style="position: absolute; top: 0; left: 0; width: 390px; height: 1064px; transform: translateY(calc(var(--a) * -1080px))">
+<div style="position: absolute; top: 0; left: 0; width: 390px; height: 844px; background: #6B2335">
+<div data-reveal="load" style="position: absolute; top: 250px; left: 24px; right: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="align-self: flex-start; position: relative"><div class="sn wr" style="font-size: 68px; transition-delay: .3s">Tuấn Minh</div><i class="nib" aria-hidden="true" style="--ink: #CDB28A; animation-delay: .3s"></i></div>
+<div style="text-align: center"><span class="dm br" style="--o: .7; font-size: 21px; font-style: italic; transition-delay: 1.7s">và</span></div>
+<div style="align-self: flex-end; position: relative"><div class="sn wr" style="font-size: 68px; transition-delay: 2.1s">Thu Thủy</div><i class="nib" aria-hidden="true" style="--ink: #CDB28A; animation-delay: 2.1s"></i></div>
+</div>
+<div data-reveal="load" style="position: absolute; bottom: 44px; left: 0; right: 0"><div style="text-align: center"><span class="num br" style="--o: .85; font-size: 17px; transition-delay: 3.6s">21.02.2027</span></div></div>
+</div>
+<svg aria-hidden="true" width="390" height="221" viewBox="0 0 390 221" preserveAspectRatio="none" style="position: absolute; top: 843px; left: 0; width: 390px; height: 221px"><path d="M0 0 H390 V110 C 300 220, 170 40, 0 200 Z" fill="#6B2335"></path></svg>
+</div>
+</div>
+</section>
+
+<!-- 02 · Giấy ngà nối tiếp sóng: hai họ -->
+<section style="position: relative; background: #F3EAE4; color: #6B2335; padding: 40px 24px 96px">
+<p class="sm">Hai họ kính báo</p>
+<div data-track="" style="margin-top: 44px; width: 240px; transform: translate3d(calc((1 - var(--e)) * -34px), 0, 0); opacity: calc(.25 + var(--e) * .75)">
+<p class="sm">Nhà trai</p>
+<p class="dm" style="margin-top: 10px; font-size: 23px"><span class="ln">Ông Nguyễn Thanh Thú</span><span class="ln">Bà Phan Thị Thủy</span></p>
+</div>
+<div data-track="" style="margin: 48px 0 0 auto; width: 260px; text-align: right; transform: translate3d(calc((1 - var(--e)) * 34px), 0, 0); opacity: calc(.25 + var(--e) * .75)">
+<p class="sm">Nhà gái</p>
+<p class="dm" style="margin-top: 10px; font-size: 23px"><span class="ln">Ông Nguyễn Thanh Tùng</span><span class="ln">Bà Hoàng Thị Bích Liên</span></p>
+</div>
+<p data-track="" class="dp" style="margin-top: 88px; font-size: 31px; font-style: italic; line-height: 1.15; text-align: center"><span class="ln tl" style="transform: translate3d(calc((1 - var(--e)) * -120px), calc(var(--x) * -26px), 0); opacity: calc(var(--e) * (1 - var(--x)))">Trân trọng báo tin</span><span class="ln tl" style="transform: translate3d(calc((1 - var(--e)) * 120px), calc(var(--x) * -14px), 0); opacity: calc(var(--e) * (1 - var(--x)))">lễ thành hôn của hai con.</span></p>
+</section>
+
+<!-- KHOẢNG HỞ: chỉ còn ảnh nền -->
+<div aria-hidden="true" style="height: 440px"></div>
+
+<!-- 03 · Cuộn dọc, chuyện chạy ngang; ảnh trôi lệch tầng bên trong khung -->
+<section data-scene="" data-stops="0,.28,.64,1" style="height: 3000px">
+<div class="stage" style="background: #6B2335">
+<div style="position: absolute; top: 0; left: 0; width: 1200px; height: 844px; transform: translate3d(calc(var(--q, 0) * -810px), 0, 0); will-change: transform">
+<h2 class="dp" style="position: absolute; left: 24px; top: 128px; margin: 0; transform: translate3d(calc(var(--q, 0) * 430px), 0, 0); will-change: transform; font-size: 54px; font-weight: 300; line-height: 1.02"><span class="ln">Chuyện</span><span class="ln" style="padding-left: 34px">chúng mình</span></h2>
+<div style="position: absolute; left: 320px; top: 262px">
+<div style="width: 240px; height: 400px; overflow: hidden"><div role="img" style="width: 320px; height: 400px; margin-left: -40px; background: #C2ABA4  center / cover no-repeat; color: #6B2335; display: flex; align-items: center; justify-content: center; font-size: 13px; transform: translate3d(calc((var(--p) - .2) * -60px), 0, 0); will-change: transform"></div></div>
+<p class="sm nw" style="margin-top: 14px">Lần đầu gặp, [năm]</p>
+</div>
+<div style="position: absolute; left: 590px; top: 110px">
+<div style="width: 240px; height: 470px; overflow: hidden"><div role="img" style="width: 320px; height: 470px; margin-left: -40px; background: #B59D96  center / cover no-repeat; color: #6B2335; display: flex; align-items: center; justify-content: center; font-size: 13px; transform: translate3d(calc((var(--p) - .52) * -60px), 0, 0); will-change: transform"></div></div>
+<p class="sm nw" style="margin-top: 14px">Ngỏ lời, [năm]</p>
+</div>
+<div style="position: absolute; left: 880px; top: 270px">
+<div style="width: 280px; height: 340px; overflow: hidden"><div role="img" style="width: 360px; height: 340px; margin-left: -40px; background: #C2ABA4  center / cover no-repeat; color: #6B2335; display: flex; align-items: center; justify-content: center; font-size: 13px; transform: translate3d(calc((var(--p) - .85) * -60px), 0, 0); will-change: transform"></div></div>
+<p class="sm nw" style="margin-top: 14px">Về chung nhà, [năm]</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 04 · Ngày cưới: ảnh nền lộ qua chính con số -->
+<section data-magnet="center" style="position: relative; height: 780px">
+<svg aria-hidden="true" width="390" height="780" viewBox="0 0 390 780" style="position: absolute; inset: 0">
+<mask id="day-mask"><rect width="390" height="780" fill="#fff"></rect><text x="195" y="380" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-weight="400" font-size="150" letter-spacing="-5" fill="#000">21.02</text></mask>
+<rect width="390" height="780" fill="#6B2335" mask="url(#day-mask)"></rect>
+</svg>
+<p class="sm nw" style="position: absolute; top: 232px; left: 0; right: 0; text-align: center">Xin giữ giúp một ngày</p>
+<div style="position: absolute; top: 470px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><p class="dp nw" style="font-size: 40px">Chủ nhật</p><p class="bd nw" style="margin-top: 8px; opacity: .8">ngày 21 tháng 2, 2027</p></div>
+<div style="text-align: right; font-size: 13px; line-height: 1.6"><p class="nw" style="opacity: .75">16 tháng Giêng, Đinh Mùi</p><p data-reveal="" data-count="" class="dm" style="margin-top: 2px; font-size: 17px; font-style: italic; color: #CDB28A; font-variant-numeric: tabular-nums"><span data-countdown="" data-date="21.02.2027"></span></p></div>
+</div>
+</section>
+
+<!-- 05 · Lịch trình: trang đứng yên, giờ trôi lên, tên lễ trôi xuống -->
+<section data-scene="" data-stops="0,1" class="sD" style="height: 2000px">
+<div class="stage" style="background: #6B2335">
+<p class="sm" style="position: absolute; top: 120px; left: 24px">Lịch trình</p>
+<div class="roll" style="position: absolute; top: 170px; left: 0; width: 390px; height: 300px; overflow: hidden">
+<div style="transform: translate3d(0, calc(var(--t) * -280px), 0); will-change: transform">
+<div class="num" style="height: 280px; margin-top: 10px; display: flex; align-items: center; padding-left: 20px; font-size: 128px; line-height: 1">00:00</div>
+<div class="num" style="height: 280px; display: flex; align-items: center; padding-left: 20px; font-size: 128px; line-height: 1">00:00</div>
+</div>
+</div>
+<div class="roll" style="position: absolute; top: 470px; left: 24px; right: 24px; height: 240px; overflow: hidden">
+<div style="transform: translate3d(0, calc((var(--t) - 1) * 180px), 0); will-change: transform">
+<div style="height: 180px; padding-top: 30px; box-sizing: border-box; text-align: right"><p class="dp nw" style="font-size: 38px">Lễ thành hôn</p><p class="bd" style="margin: 8px 0 0 auto; max-width: 260px; opacity: .85">Tư gia nhà trai, [địa chỉ]</p><a href="#" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; opacity: .85">Chỉ đường</a></div>
+<div style="height: 180px; padding-top: 30px; box-sizing: border-box; text-align: right"><p class="dp nw" style="font-size: 38px">Lễ ăn hỏi</p><p class="bd" style="margin: 8px 0 0 auto; max-width: 260px; opacity: .85">Tư gia nhà gái, [địa chỉ]</p><a href="#" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; opacity: .85">Chỉ đường</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 06 · Hai nửa: ảnh nền lộ qua hai ô lệch nhau, cuộn thì hai nửa trượt lại khớp thành một, rồi nở ra cả màn hình -->
+<section data-scene="" data-lens="" style="height: 2000px">
+<div class="stage">
+<svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" style="position: absolute; inset: 0">
+<mask id="join-mask"><rect width="390" height="844" fill="#fff"></rect>
+<rect data-half="l" x="41" y="12" width="150" height="400" fill="#000"></rect>
+<rect data-half="r" x="199" y="432" width="150" height="400" fill="#000"></rect>
+</mask>
+<rect data-veil="" width="390" height="844" fill="#6B2335" mask="url(#join-mask)"></rect>
+</svg>
+<p data-name="l" class="dm" style="position: absolute; left: 0; top: 0; font-size: 22px; font-style: italic; white-space: nowrap; will-change: transform, opacity">Tuấn Minh</p>
+<p data-name="r" class="dm" style="position: absolute; left: 0; top: 0; font-size: 22px; font-style: italic; white-space: nowrap; will-change: transform, opacity">Thu Thủy</p>
+</div>
+</section>
+
+<!-- KHOẢNG HỞ CUỐI: ảnh nền trở lại, khép bằng một dải mận -->
+<div aria-hidden="true" style="height: 420px"></div>
+<section data-reveal="" style="position: relative; background: #6B2335; padding: 56px 24px 52px">
+<div style="display: inline-block; position: relative"><p class="sn wr" style="font-size: 54px; transition-delay: .2s">Hẹn gặp bạn.</p><i class="nib" aria-hidden="true" style="--ink: #CDB28A; animation-delay: .2s"></i></div>
+<div style="display: flex; justify-content: flex-end; align-items: flex-start; gap: 14px; margin-top: 34px">
+<span class="sig-rule" aria-hidden="true" style="transition-delay: 1.9s"></span>
+<p class="sm rf" style="--o: .72; text-align: right; transition-delay: 2.2s"><span class="ln">Tuấn Minh và Thu Thủy</span><span class="ln">21.02.2027</span></p>
+</div>
+</section>
+</div>
+
+<div data-grain="" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: .07; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .1 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E&quot;); background-size: 180px 180px; transform: translateZ(0)"></div>
+</div>
+</div>
+<script>
+class Invite {
+  componentDidMount() {
+    const sc = document.querySelector('[data-scroller]');
+    if (!sc) return;
+    const root = sc.parentElement;
+    const mq = (q) => window.matchMedia && window.matchMedia(q).matches;
+    // máy yếu: ít nhân, ít RAM, hoặc người dùng chọn giảm chuyển động
+    const calm = mq('(prefers-reduced-motion: reduce)');
+    let low = calm || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;
+    const goLow = () => { low = true; root.setAttribute('data-low', ''); if (bg) bg.style.transform = 'none'; };
+    const bg = sc.querySelector('[data-bg]');
+    const S = { ty: sc.scrollTop, driving: false, mode: 'wheel', touching: false, lastInput: 0, settled: true, lastSet: -1 };
+    const maxY = () => sc.scrollHeight - sc.clientHeight;
+    const sm = (a, b, x) => { const v = Math.max(0, Math.min(1, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
+
+    // vòng lặp chỉ chạy khi có cuộn; đứng yên thì ngủ, không tốn pin
+    let raf = 0, idle = 0, lastSt = -1, geo = null, prev = 0, slow = 0, frames = 0;
+    const wake = () => { idle = 0; if (!raf) { prev = 0; raf = requestAnimationFrame(tick); } };
+
+    const measure = () => {
+      const H = sc.clientHeight, scenes = [], pts = [];
+      sc.querySelectorAll('[data-scene],[data-magnet]').forEach((el) => {
+        const top = el.offsetTop, h = el.offsetHeight, span = h - H;
+        const st0 = el.getAttribute('data-stops'), m = el.getAttribute('data-magnet');
+        const stops = st0 ? st0.split(',').map(Number) : null;
+        if (el.hasAttribute('data-scene')) {
+          const sc0 = { el, top, span, stops, last: -1 };
+          if (el.hasAttribute('data-lens')) sc0.j = { l: el.querySelector('[data-half="l"]'), r: el.querySelector('[data-half="r"]'), veil: el.querySelector('[data-veil]'), nl: el.querySelector('[data-name="l"]'), nr: el.querySelector('[data-name="r"]') };
+          scenes.push(sc0);
+        }
+        if (stops) { const n = stops.length - 1; for (let k = 0; k <= n; k++) pts.push(top + span * k / n); }
+        if (m === 'ends') { pts.push(top); pts.push(top + span); }
+        if (m === 'center') pts.push(top + span / 2);
+      });
+      const tracks = [];
+      sc.querySelectorAll('[data-track]').forEach((el) => {
+        let t = 0, n = el;
+        while (n && n !== sc) { t += n.offsetTop; n = n.offsetParent; }
+        tracks.push({ el, mid: t + el.offsetHeight / 2, e: -1, x: -1 });
+      });
+      geo = { H, scenes, pts, tracks };
+      lastSt = -1;
+    };
+
+    const join = (J, p) => {
+      const c = sm(0.04, 0.55, p), e2 = sm(0.6, 0.96, p);
+      const hw = 150 + e2 * 45, h = 400 + e2 * 444, gap = 4 * (1 - c);
+      const off = 210 * (1 - c), y0 = 422 - h / 2;
+      const xl = (195 - gap - hw).toFixed(1), xr = (195 + gap).toFixed(1), w = hw.toFixed(1), hh = h.toFixed(1);
+      J.l.setAttribute('x', xl); J.l.setAttribute('width', w); J.l.setAttribute('y', (y0 - off).toFixed(1)); J.l.setAttribute('height', hh);
+      J.r.setAttribute('x', xr); J.r.setAttribute('width', w); J.r.setAttribute('y', (y0 + off).toFixed(1)); J.r.setAttribute('height', hh);
+      J.veil.setAttribute('opacity', (1 - sm(0.93, 1, p)).toFixed(3));
+      const fade = Math.max(0, 1 - e2 * 3).toFixed(3);
+      J.nl.style.opacity = fade; J.nr.style.opacity = fade;
+      J.nl.style.transform = 'translate3d(' + xl + 'px,' + (y0 - off + h + 12).toFixed(1) + 'px,0)';
+      J.nr.style.transform = 'translate3d(calc(' + (195 + gap + hw).toFixed(1) + 'px - 100%),' + (y0 + off - 42).toFixed(1) + 'px,0)';
+    };
+
+    const tick = (now) => {
+      raf = 0;
+      // tự đo độ giật: nếu khung hình liên tục chậm thì chuyển sang chế độ nhẹ
+      if (prev && !low) { const dt = now - prev; frames++; if (dt > 26) slow++; if (frames >= 90) { if (slow > 30) goLow(); frames = 0; slow = 0; } }
+      prev = now;
+      if (S.driving) {
+        const cur = sc.scrollTop;
+        const ease = S.mode === 'magnet' ? 0.07 : 0.12;
+        let next = cur + (S.ty - cur) * ease;
+        if (Math.abs(S.ty - next) < 0.5) { next = S.ty; S.driving = false; }
+        sc.scrollTop = next;
+        S.lastSet = sc.scrollTop;
+      } else if (!calm && !S.touching && !S.settled && now - S.lastInput > 320) {
+        S.settled = true;
+        const y = sc.scrollTop;
+        let best = null;
+        for (const pt of geo.pts) { const d = Math.abs(pt - y); if (d > 2 && d < 110 && (best === null || d < Math.abs(best - y))) best = pt; }
+        if (best !== null) { S.ty = Math.max(0, Math.min(maxY(), best)); S.mode = 'magnet'; S.driving = true; }
+      }
+      const st = sc.scrollTop;
+      if (st !== lastSt) {
+        lastSt = st; idle = 0;
+        if (bg && !low) {
+          const k = 1.14 - Math.min(1, st / 1100) * 0.14 + Math.max(0, Math.min(1, (st - 1100) / 9000)) * 0.1;
+          bg.style.transform = 'scale(' + k.toFixed(4) + ')';
+        }
+        for (const s of geo.scenes) {
+          const p = s.span > 0 ? Math.max(0, Math.min(1, (st - s.top) / s.span)) : 0;
+          if (Math.abs(p - s.last) < 0.0002) continue;
+          s.last = p;
+          s.el.style.setProperty('--p', p.toFixed(4));
+          if (s.stops) s.el.style.setProperty('--q', this.hold(p, s.stops).toFixed(4));
+          if (s.j) join(s.j, p);
+        }
+        // vị trí của chữ trong khung: e = đi vào (0→1), x = đi ra phía trên (0→1)
+        for (const t of geo.tracks) {
+          const d = (t.mid - st - geo.H / 2) / geo.H;
+          const e = Math.round(sm(0.42, 0.02, d) * 1000) / 1000, x = Math.round(sm(-0.22, -0.55, d) * 1000) / 1000;
+          if (e !== t.e) { t.e = e; t.el.style.setProperty('--e', e); }
+          if (x !== t.x) { t.x = x; t.el.style.setProperty('--x', x); }
+        }
+      } else idle++;
+      // ngủ khi không còn gì chuyển động ~ nửa giây
+      if (S.driving || S.touching || !S.settled || idle < 30) raf = requestAnimationFrame(tick);
+    };
+
+    const onWheel = (e) => {
+      if (calm || e.ctrlKey) return;
+      e.preventDefault();
+      const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? sc.clientHeight : 1);
+      if (!S.driving || S.mode !== 'wheel') S.ty = sc.scrollTop;
+      S.ty = Math.max(0, Math.min(maxY(), S.ty + d));
+      S.driving = true; S.mode = 'wheel'; S.lastInput = performance.now(); S.settled = false;
+      wake();
+    };
+    const onTouchStart = () => { S.touching = true; S.driving = false; wake(); };
+    const onTouchEnd = () => { S.touching = false; S.lastInput = performance.now(); S.settled = false; wake(); };
+    const onScroll = () => {
+      if (Math.abs(sc.scrollTop - S.lastSet) > 3) {
+        // cuộn từ nơi khác (bàn phím, kéo thanh cuộn): nhường quyền, không kéo ngược lại
+        if (S.driving && S.mode === 'magnet') S.driving = false;
+        if (!S.driving) { S.lastInput = performance.now(); S.settled = false; }
+      }
+      wake();
+    };
+    const onResize = () => { measure(); wake(); };
+    sc.addEventListener('wheel', onWheel, { passive: false });
+    sc.addEventListener('touchstart', onTouchStart, { passive: true });
+    sc.addEventListener('touchend', onTouchEnd, { passive: true });
+    sc.addEventListener('touchcancel', onTouchEnd, { passive: true });
+    sc.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize);
+    const ro = window.ResizeObserver ? new ResizeObserver(onResize) : null;
+    if (ro) ro.observe(sc);
+    // font về muộn có thể đổi chiều cao section 02: đo lại một lần
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
+    // tab ẩn thì dừng hẳn
+    const onVis = () => { if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; } else if (!document.hidden) wake(); };
+    document.addEventListener('visibilitychange', onVis);
+
+    // đếm lùi: số ngày chạy từ xa về đúng con số còn lại, chậm dần như kim dừng
+    let countRaf = 0;
+    const count = (el) => {
+      const txt = el.textContent, m = /(\d+)/.exec(txt);
+      if (!m || calm) return;
+      const n = +m[1], from = n + Math.max(40, Math.round(n * 1.5)), t0 = performance.now(), dur = 1600;
+      cancelAnimationFrame(countRaf);
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur), v = Math.round(from - (from - n) * (1 - Math.pow(1 - k, 4)));
+        el.textContent = txt.replace(m[1], String(v));
+        if (k < 1) countRaf = requestAnimationFrame(step); else el.textContent = txt;
+      };
+      countRaf = requestAnimationFrame(step);
+    };
+    // chữ vào ra: thêm data-in khi phần tử vào khung nhìn, bỏ khi ra
+    const io = window.IntersectionObserver ? new IntersectionObserver((es) => {
+      for (const e of es) {
+        const was = e.target.hasAttribute('data-in');
+        e.target.toggleAttribute('data-in', e.isIntersecting);
+        if (e.isIntersecting && !was && e.target.hasAttribute('data-count')) count(e.target);
+      }
+    }, { root: sc, threshold: 0.45 }) : null;
+    sc.querySelectorAll('[data-reveal=""]').forEach((el) => { if (io) io.observe(el); else el.setAttribute('data-in', ''); });
+    const loadEls = sc.querySelectorAll('[data-reveal="load"]');
+    const showLoad = () => loadEls.forEach((el) => el.setAttribute('data-in', ''));
+    const loadT = setTimeout(showLoad, 1600);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { clearTimeout(loadT); requestAnimationFrame(showLoad); });
+
+    if (low) goLow();
+    measure();
+    wake();
+    this.off = () => {
+      if (raf) cancelAnimationFrame(raf);
+      sc.removeEventListener('wheel', onWheel);
+      sc.removeEventListener('touchstart', onTouchStart);
+      sc.removeEventListener('touchend', onTouchEnd);
+      sc.removeEventListener('touchcancel', onTouchEnd);
+      sc.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVis);
+      if (ro) ro.disconnect();
+      if (io) io.disconnect();
+      clearTimeout(loadT);
+      cancelAnimationFrame(countRaf);
+    };
+  }
+  hold(p, stops) {
+    const n = stops.length - 1;
+    const u = Math.min(p * n, n - 1e-6);
+    const i = Math.floor(u), r = u - i;
+    const g = r - Math.sin(2 * Math.PI * r) / (2 * Math.PI) * 0.6;
+    return stops[i] + (stops[i + 1] - stops[i]) * g;
+  }
+  componentWillUnmount() {
+    if (this.off) this.off();
+  }
+  calendar(str) {
+    const m = /^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/.exec((str || '').trim());
+    const d = m ? new Date(+m[3], +m[2] - 1, +m[1]) : null;
+    if (!d || isNaN(d)) return { weekday: '', monthLabel: 'Nhập ngày dạng DD.MM.YYYY', countdown: '', dayMonth: '' };
+    const names = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+    const day = d.getDate(), mo = d.getMonth();
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const left = Math.round((d - today) / 86400000);
+    const countdown = left > 0 ? 'Còn ' + left + ' ngày' : left === 0 ? 'Chính là hôm nay' : '';
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    return { weekday: names[d.getDay()], monthLabel: 'ngày ' + day + ' tháng ' + (mo + 1) + ', ' + d.getFullYear(), countdown, dayMonth: pad(day) + '.' + pad(mo + 1) };
+  }
+  renderVals() {
+    const date = this.props.date ?? '21.02.2027';
+    const cal = this.calendar(date);
+    return {
+      groom: this.props.groom ?? 'Tuấn Minh',
+      bride: this.props.bride ?? 'Thu Thủy',
+      date: date,
+      plum: this.props.plum ?? '#6B2335',
+      accent: this.props.accent ?? '#CDB28A',
+      weekday: cal.weekday, monthLabel: cal.monthLabel, countdown: cal.countdown, dayMonth: cal.dayMonth
+    };
+  }
+}
+
+(function () {
+  var fit = document.getElementById('fit');
+  // zoom thay cho transform: trình duyệt dựng lại theo điểm ảnh thật, mép thiệp sắc, không lộ vệt
+  function size() { var k = Math.min(innerWidth / 390, innerHeight / 844); fit.style.zoom = k; }
+  size(); addEventListener('resize', size);
+  var app = new Invite();
+  document.querySelectorAll('[data-countdown]').forEach(function (el) { el.textContent = app.calendar(el.getAttribute('data-date')).countdown; });
+  app.componentDidMount();
+  var sc = document.querySelector('[data-scroller]');
+  addEventListener('wheel', function (e) {
+    if (sc.contains(e.target)) return;
+    e.preventDefault();
+    sc.dispatchEvent(new WheelEvent('wheel', { deltaY: e.deltaY, deltaMode: e.deltaMode, cancelable: true }));
+  }, { passive: false });
+})();
+</script>
+</body>
+</html>
