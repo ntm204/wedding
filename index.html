@@ -38,8 +38,8 @@ h2,p{hyphens:none}
 [data-scene]{--p:0;position:relative}
 .stage{position:sticky;top:0;height:844px;overflow:hidden}
 .sA{--a:clamp(0,calc(var(--p) / .295),1);--c:clamp(0,calc((var(--p) - .407) / .225),1);--k:clamp(0,calc((var(--p) - .712) / .24),1);
- --k1:clamp(0,calc(var(--k) / .25),1);--k2:clamp(0,calc((var(--k) - .12) / .38),1);--k3:clamp(0,calc((var(--k) - .4) / .45),1);--k4:clamp(0,calc((var(--k) - .9) / .1),1)}
-/* phong bì: qua lời mời thì thư lùi vào túi, nắp gập xuống, phong bì tan thành nền phần hai họ */
+ --k1:clamp(0,calc(var(--k) / .42),1);--k2:clamp(0,calc((var(--k) - .5) / .46),1)}
+/* mành giấy: tấm kem dâng lên phủ kín màn, rồi cuộn tròn lên như mành, để lộ nền phần hai họ bên dưới */
 .env{position:absolute;left:0;width:390px;pointer-events:none}
 /* rèm phủ: tấm nền buông từ trên xuống, chậm dần như vải nặng */
 .drop{animation:drop 1.5s cubic-bezier(.6,0,.2,1) .2s both}
@@ -102,21 +102,7 @@ h2,p{hyphens:none}
 .sl span{display:block;height:18px;transition:transform .6s cubic-bezier(.6,0,.2,1)}
 .send[data-state="sending"] .sl span{transform:translateY(-100%)}
 .send[data-state="done"] .sl span{transform:translateY(-200%)}
-.wtrail{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.wfly{position:absolute;left:0;top:0;opacity:0;pointer-events:none;offset-rotate:auto;offset-distance:0%}
-.wspark{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
-.wspark svg{position:absolute;left:-7px;top:-7px;opacity:0}
-.wc{padding:18px 18px 16px;background:rgba(243,234,228,.06);border-radius:2px;text-align:left}
-.wc.new{animation:wcin 1.6s cubic-bezier(.2,.7,.1,1) both}
-@keyframes wcin{from{opacity:0;transform:translateY(18px)}}
-/* chỉ hiện 3 lời mới nhất; lời cũ nhất khẽ thu lại khi có lời mới */
-.wc.out{animation:wcout .7s cubic-bezier(.4,0,.2,1) both}
-@keyframes wcout{to{opacity:0;transform:translateY(10px)}}
-[data-wish-list]:not([data-open]) .wc.old{display:none}
-.more{appearance:none;border:0;background:none;color:#F3EAE4;font:13px/1 'Be Vietnam Pro',system-ui,sans-serif;letter-spacing:.03em;padding:14px 4px;margin:10px auto 0;display:flex;align-items:center;gap:8px;cursor:pointer;opacity:.78}
-.more i{display:block;width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .4s}
-.more[aria-expanded="true"] i{transform:translateY(2px) rotate(-135deg)}
-@media (prefers-reduced-motion:reduce){.sig-rule{transition:none!important;transform:none!important}.drop,.hem{animation:none!important}.hop,.wig,.arm2{animation:none!important}.up{transition:none!important;opacity:var(--o,1)!important;transform:none!important}.tw,.wc.new,.live i{animation:none!important}.wr{-webkit-mask-image:none;mask-image:none}.nib{display:none}.br,.rf{transition:none!important;opacity:var(--o,1)!important;letter-spacing:0!important;margin-right:0!important}.fw,.tl{transform:none!important;opacity:1!important}}
+@media (prefers-reduced-motion:reduce){.sig-rule{transition:none!important;transform:none!important}.drop,.hem{animation:none!important}.hop,.wig,.arm2{animation:none!important}.up{transition:none!important;opacity:var(--o,1)!important;transform:none!important}.tw,.live i{animation:none!important}.wr{-webkit-mask-image:none;mask-image:none}.nib{display:none}.br,.rf{transition:none!important;opacity:var(--o,1)!important;letter-spacing:0!important;margin-right:0!important}.fw,.tl{transform:none!important;opacity:1!important}}
 
 .only-after,.only-today,.g-yes,.n-yes{display:none!important}
 [data-mode="after"] .only-after,[data-mode="today"] .only-today,[data-g="1"] .g-yes,[data-n="1"] .n-yes{display:revert!important}
@@ -145,17 +131,18 @@ body{overflow:hidden;display:grid;place-items:center}
 <!-- 01 · Rèm phủ: mở thiệp thì tấm nền mận buông xuống phủ ảnh nền, mép sóng đung đưa rồi lặng; cuộn thì kéo lên, sóng giấy trồi lên -->
 <section data-scene="" data-magnet="ends" class="sA" style="height: 3344px">
 <div class="stage">
-<div class="env" aria-hidden="true" style="top: 0; height: 844px; background: #CDB596; opacity: var(--k1)"></div>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 460px; transform: translateY(calc((1 - var(--c)) * 470px + var(--k2) * var(--k2) * 380px))">
+<div class="env" aria-hidden="true" style="top: 0; height: 844px; background: #DCC6A8; opacity: clamp(0, calc((var(--k1) - .97) * 40), 1)"></div>
+<div style="position: absolute; inset: 0; clip-path: inset(0 0 calc(var(--k2) * 100%) 0)">
+<div class="env" aria-hidden="true" style="top: 384px; height: 1300px; transform: translateY(calc((1 - var(--c)) * 470px - var(--k1) * 790px))"><svg width="390" height="460" viewBox="0 0 390 460" preserveAspectRatio="none" style="position: absolute; top: 0; left: 0"><path d="M0 120 C 140 86, 280 168, 390 390 V460 H0 Z" fill="#F3EAE4"></path></svg><div style="position: absolute; top: 459px; left: 0; right: 0; bottom: 0; background: #F3EAE4"></div></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 460px; transform: translateY(calc((1 - var(--c)) * 470px - var(--k1) * 170px))">
 <svg aria-hidden="true" width="390" height="460" viewBox="0 0 390 460" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M0 120 C 140 86, 280 168, 390 390 V460 H0 Z" fill="#F3EAE4"></path></svg>
 <div style="position: absolute; left: 24px; right: 24px; bottom: 64px; color: #6B2335">
 <p class="dp" style="font-size: 46px"><span class="ln"><span class="fw" style="transform: translate3d(0, calc((1 - clamp(0, calc((var(--c) - 0.46) / .38), 1)) * 30px), 0) rotate(calc((1 - clamp(0, calc((var(--c) - 0.46) / .38), 1)) * 5deg))"><span class="not-after">Trân</span><span class="only-after">Cảm</span></span> <span class="fw" style="transform: translate3d(0, calc((1 - clamp(0, calc((var(--c) - 0.5) / .38), 1)) * 46px), 0) rotate(calc((1 - clamp(0, calc((var(--c) - 0.5) / .38), 1)) * 8deg))"><span class="not-after">trọng</span><span class="only-after">ơn</span></span></span><span class="ln" style="padding-left: 76px"><span class="fw" style="transform: translate3d(0, calc((1 - clamp(0, calc((var(--c) - 0.55) / .38), 1)) * 62px), 0) rotate(calc((1 - clamp(0, calc((var(--c) - 0.55) / .38), 1)) * 9deg))"><span class="not-after">kính</span><span class="only-after">rất</span></span> <span class="fw" style="transform: translate3d(0, calc((1 - clamp(0, calc((var(--c) - 0.6) / .38), 1)) * 80px), 0) rotate(calc((1 - clamp(0, calc((var(--c) - 0.6) / .38), 1)) * 12deg))"><span class="not-after">mời</span><span class="only-after">nhiều</span></span></span></p>
 <p class="bd" style="margin-top: 16px; padding-left: 78px; opacity: clamp(0, calc((var(--c) - .8) / .2), 1); transform: translate3d(calc((1 - clamp(0, calc((var(--c) - .8) / .2), 1)) * 18px), 0, 0)"><span class="g-yes"><span data-gname="" data-gname-big="" class="sn" style="display: block; margin: 2px 0 4px -2px; font-size: 40px; line-height: 1.15; white-space: normal; overflow-wrap: anywhere"></span></span><span class="not-after"><span class="g-no">bạn </span>đến chung vui cùng chúng mình.</span><span class="only-after"><span class="g-no">vì bạn </span>đã cùng chúng mình đi qua ngày vui.</span></p>
 </div>
 </div>
-<svg class="env" aria-hidden="true" width="390" height="520" viewBox="0 0 390 520" style="bottom: 0; height: 520px; transform: translate3d(0, calc((1 - var(--k2)) * 560px), 0)"><path d="M0 64 L168 192 Q195 212 222 192 L390 64" fill="none" stroke="#7A5A3E" stroke-opacity=".22" stroke-width="6" transform="translate(0 -3)" style="filter: blur(3px)"></path><path d="M0 64 L168 192 Q195 212 222 192 L390 64 V520 H0 Z" fill="#DCC6A8"></path></svg>
-<div class="env" aria-hidden="true" style="top: 0; height: 520px; transform-origin: 50% 0; transform: perspective(900px) rotateX(calc((1 - var(--k3)) * 178deg)); backface-visibility: hidden"><svg width="390" height="520" viewBox="0 0 390 520" style="display: block; overflow: visible"><path d="M0 0 H390 V36 L222 466 Q195 512 168 466 L0 36 Z" fill="#7A5A3E" opacity=".2" transform="translate(0 5)" style="filter: blur(4px)"></path><path d="M0 0 H390 V36 L222 466 Q195 512 168 466 L0 36 Z" fill="#D7BF9E"></path><path d="M0 0 H390 V36 L222 466 Q195 512 168 466 L0 36 Z" fill="#2A0C14" style="opacity: calc((1 - var(--k3)) * .4)"></path></svg></div>
-<div class="env" aria-hidden="true" style="top: 0; height: 844px; background: #DCC6A8; opacity: var(--k4)"></div>
+</div>
+<div class="env" aria-hidden="true" style="top: -17px; height: 34px; border-radius: 17px; background: linear-gradient(#C9B8AA, #EADFD6 30%, #FFF9F3 52%, #E4D6CB 74%, #B49E8C); box-shadow: 0 12px 20px rgba(92, 60, 36, .22); transform: translateY(calc((1 - var(--k2)) * 844px)) scaleY(calc(.4 + var(--k2) * .75)); opacity: calc(clamp(0, var(--k2) * 30, 1) * (1 - clamp(0, calc((var(--k2) - .97) * 33), 1)))"></div>
 <div style="position: absolute; top: 0; left: 0; width: 390px; height: 1064px; transform: translateY(calc(var(--a) * -1080px))">
 <div class="drop" style="position: absolute; inset: 0">
 <div style="position: absolute; top: 0; left: 0; width: 390px; height: 844px; background: #6B2335">
@@ -316,13 +303,6 @@ body{overflow:hidden;display:grid;place-items:center}
 <button type="submit" class="send" data-state="" style="color: #6B2335"><span class="sl"><span>Gửi lời chúc</span><span aria-hidden="true">Đang gửi…</span><span aria-hidden="true">Đã gửi, cảm ơn bạn</span></span></button>
 <p data-wish-note="" class="sm" role="status" aria-live="polite" style="min-height: 18px; margin-top: 12px; text-align: center"></p>
 </form>
-<div data-wish-list="" style="position: relative; margin-top: 36px; display: flex; flex-direction: column; gap: 12px"></div>
-<button type="button" data-wish-more="" class="more" aria-expanded="false" hidden=""><span></span><i></i></button>
-<p data-wish-empty="" class="dm" style="margin-top: 8px; font-size: 17px; font-style: italic; text-align: center; opacity: .6">Lời chúc đầu tiên sẽ là của bạn.</p>
-<!-- bấm gửi: quả cầu bay từ nút, vệt vàng vẽ theo, đáp đúng chỗ lời chúc mới hiện ra -->
-<svg data-wtrail="" class="wtrail" aria-hidden="true" fill="none"><path pathLength="1" d="M0 0" stroke="#CDB28A" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"></path></svg>
-<div data-wfly="" class="wfly" aria-hidden="true"><svg width="26" height="16" viewBox="-11 -7 22 14" fill="none" stroke="#F3EAE4" stroke-width="1.2" stroke-linejoin="round" style="display: block; margin: -8px 0 0 -13px"><path d="M5 -2.6 L-9 -6 L-9 6 L5 2.6 Z M-9 -2 L5 -1 M-9 2 L5 1"></path><circle cx="7.4" cy="0" r="3.2" fill="#CDB28A" stroke="none"></circle></svg></div>
-<div data-wspark="" class="wspark" aria-hidden="true"><svg width="14" height="14" viewBox="-7 -7 14 14"><path d="M0 -7 C1 -1 1 -1 7 0 C1 1 1 1 0 7 C-1 1 -1 1 -7 0 C-1 -1 -1 -1 0 -7 Z" fill="#CDB28A"></path></svg><svg width="14" height="14" viewBox="-7 -7 14 14"><path d="M0 -7 C1 -1 1 -1 7 0 C1 1 1 1 0 7 C-1 1 -1 1 -7 0 C-1 -1 -1 -1 0 -7 Z" fill="#CDB28A"></path></svg><svg width="14" height="14" viewBox="-7 -7 14 14"><path d="M0 -7 C1 -1 1 -1 7 0 C1 1 1 1 0 7 C-1 1 -1 1 -7 0 C-1 -1 -1 -1 0 -7 Z" fill="#CDB28A"></path></svg><svg width="14" height="14" viewBox="-7 -7 14 14"><path d="M0 -7 C1 -1 1 -1 7 0 C1 1 1 1 0 7 C-1 1 -1 1 -7 0 C-1 -1 -1 -1 0 -7 Z" fill="#CDB28A"></path></svg><svg width="14" height="14" viewBox="-7 -7 14 14"><path d="M0 -7 C1 -1 1 -1 7 0 C1 1 1 1 0 7 C-1 1 -1 1 -7 0 C-1 -1 -1 -1 0 -7 Z" fill="#CDB28A"></path></svg></div>
 
 </section>
 
@@ -575,111 +555,25 @@ class Invite {
     const loadT = setTimeout(showLoad, 1800);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { clearTimeout(loadT); requestAnimationFrame(showLoad); });
 
-    // lời chúc: gửi lên máy chủ nếu có (/api/wishes), không thì lưu tạm trên máy này
-    const form = sc.querySelector('[data-wish]'), list = sc.querySelector('[data-wish-list]');
-    const empty = sc.querySelector('[data-wish-empty]'), note = sc.querySelector('[data-wish-note]');
+    // lời chúc: gửi lên máy chủ (/api/wishes) để cô dâu chú rể đọc; không có máy chủ thì lưu tạm trên máy này
+    const form = sc.querySelector('[data-wish]'), note = sc.querySelector('[data-wish-note]');
     const KEY = 'loi-chuc', API = '/api/wishes';
     const local = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
-    const card = (w, fresh) => {
-      const d = document.createElement('div'); d.className = 'wc' + (fresh ? ' new' : '');
-      const m = document.createElement('p'); m.className = 'dm'; m.style.cssText = 'font-size: 17px; font-style: italic; line-height: 1.45'; m.textContent = w.msg;
-      const n = document.createElement('p'); n.className = 'sm'; n.style.marginTop = '10px'; n.textContent = w.name;
-      d.append(m, n); return d;
-    };
-    const SHOW = 3, more = sc.querySelector('[data-wish-more]');
-    // xếp lại: 3 lời đầu hiện, còn lại ẩn sau nút "xem thêm"
-    const tidy = () => {
-      const cs = [...list.children].filter((c) => !c.classList.contains('gone'));
-      cs.forEach((c, i) => c.classList.toggle('old', i >= SHOW));
-      const n = cs.length - SHOW, open = list.hasAttribute('data-open');
-      more.hidden = n <= 0;
-      more.setAttribute('aria-expanded', open ? 'true' : 'false');
-      more.firstChild.textContent = open ? 'Thu gọn' : 'Xem thêm ' + n + ' lời chúc';
-    };
-    const show = (arr) => {
-      list.textContent = '';
-      arr.slice(0, 60).forEach((w) => list.append(card(w, false)));
-      empty.style.display = arr.length ? 'none' : '';
-      tidy(); measure();
-    };
-    const onMore = () => {
-      if (list.hasAttribute('data-open')) {
-        list.removeAttribute('data-open'); tidy(); measure();
-        const r = list.getBoundingClientRect(), hr = sc.getBoundingClientRect();
-        if (r.top < hr.top) sc.scrollTop += r.top - hr.top - 40;
-      } else { list.setAttribute('data-open', ''); tidy(); measure(); }
-    };
-    if (more) more.addEventListener('click', onMore);
     const net = /^https?:$/.test(location.protocol);
     const getJSON = (r) => (r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : Promise.reject(r));
-    if (list) (net ? fetch(API) : Promise.reject()).then(getJSON).then((a) => show(Array.isArray(a) ? a : [])).catch(() => show(local()));
-    // quả cầu: bay vòng từ nút lên rồi rơi xuống chỗ lời chúc mới, vệt vàng vẽ theo, đáp xuống thì lấp lánh
-    const host = form ? form.closest('section') : null;
-    const fly = host && host.querySelector('[data-wfly]'), trail = host && host.querySelector('[data-wtrail] path'), spark = host && host.querySelector('[data-wspark]');
-    const serve = (btn, c, land) => {
-      if (calm || !fly || !fly.animate || !('offsetPath' in fly.style)) { land(); return; }
-      const hr = host.getBoundingClientRect(), k = hr.width / host.offsetWidth || 1;
-      const at = (r, fx, fy) => [(r.left - hr.left + r.width * fx) / k, (r.top - hr.top + r.height * fy) / k];
-      const br = btn.getBoundingClientRect(), cr = c.getBoundingClientRect();
-      const [x0, y0] = at(br, 0.5, 0), [x1, y1] = at(cr, 1, 0), [xb, yb] = at(br, 1, 1);
-      // vòng lên trên nút, vòng qua mép phải nút rồi rơi xuống góc phải tấm lời chúc mới
-      const tx = x1 - 34, ty = y1 + 24;
-      const d = 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + ' C ' + (x0 + 40).toFixed(1) + ' ' + (y0 - 210).toFixed(1) + ', ' + (xb + 60).toFixed(1) + ' ' + (yb - 120).toFixed(1) + ', ' + tx.toFixed(1) + ' ' + ty.toFixed(1);
-      const T = 1250, ease = 'cubic-bezier(.33,.08,.3,1)';
-      fly.style.offsetPath = "path('" + d + "')";
-      fly.animate([
-        { offsetDistance: '0%', opacity: 0, transform: 'scale(.5)' },
-        { offset: 0.07, opacity: 1, transform: 'scale(1.15)' },
-        { offset: 0.88, opacity: 1, transform: 'scale(1)' },
-        { offsetDistance: '100%', opacity: 0, transform: 'scale(.6)' }
-      ], { duration: T, easing: ease, fill: 'forwards' });
-      if (trail) {
-        trail.setAttribute('d', d);
-        trail.animate([
-          { strokeDashoffset: 1, opacity: 0.85 },
-          { strokeDashoffset: 0, opacity: 0.85, offset: 0.62 },
-          { strokeDashoffset: 0, opacity: 0 }
-        ], { duration: T * 1.7, easing: ease, fill: 'forwards' });
-      }
-      setTimeout(() => {
-        land();
-        if (!spark) return;
-        spark.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px)';
-        [...spark.children].forEach((st, i) => {
-          const a = -Math.PI / 2 + (i - 2) * 0.62, r = 22 + (i % 2) * 12, s0 = i % 2 ? 0.6 : 1;
-          st.animate([
-            { opacity: 0, transform: 'translate(0,0) scale(0) rotate(0deg)' },
-            { opacity: 1, transform: 'translate(' + (Math.cos(a) * r * 0.6).toFixed(1) + 'px,' + (Math.sin(a) * r * 0.6).toFixed(1) + 'px) scale(' + s0 + ') rotate(45deg)', offset: 0.4 },
-            { opacity: 0, transform: 'translate(' + (Math.cos(a) * r).toFixed(1) + 'px,' + (Math.sin(a) * r).toFixed(1) + 'px) scale(0) rotate(90deg)' }
-          ], { duration: 900, delay: i * 40, easing: 'cubic-bezier(.2,.7,.2,1)' });
-        });
-      }, T * 0.92);
-    };
     const onFill = (e) => { const b = e.target.closest('[data-fill]'); if (!b) return; form.querySelector('#w-msg').value = b.getAttribute('data-fill'); form.querySelector('#w-msg').focus(); };
     const onSend = (e) => {
       e.preventDefault();
       const w = { name: form.querySelector('#w-name').value.trim().slice(0, 40), msg: form.querySelector('#w-msg').value.trim().slice(0, 300) };
       if (!w.name || !w.msg) { note.textContent = 'Bạn điền giúp tên và lời chúc nhé.'; return; }
       const btn = form.querySelector('.send'); btn.disabled = true; btn.dataset.state = 'sending'; note.textContent = '';
-      const done = () => {
-        const c = card(w, false); c.style.opacity = '0';
-        // các lời đang hiện trượt xuống nhường chỗ; lời thứ 3 (khi thu gọn) mờ đi ở chân danh sách
-        const shown = [...list.children].filter((x) => !x.classList.contains('old'));
-        const bump = !list.hasAttribute('data-open') && shown.length >= SHOW ? shown[shown.length - 1] : null;
-        const before = shown.map((x) => x.getBoundingClientRect().top);
-        if (bump) { const t = bump.offsetTop; bump.style.cssText = 'position: absolute; left: 0; right: 0; top: ' + t + 'px'; bump.classList.add('out'); }
-        list.prepend(c); empty.style.display = 'none';
-        if (!calm) shown.forEach((x, i) => { if (x === bump) return; const dy = before[i] - x.getBoundingClientRect().top; if (dy) x.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.3,.7,.1,1)' }); });
-        form.reset(); measure();
-        const land = () => {
-          c.style.opacity = ''; c.classList.add('new');
-          setTimeout(() => { if (bump) { bump.classList.remove('out'); bump.style.cssText = ''; } tidy(); measure(); }, bump ? 700 : 0);
-          btn.dataset.state = 'done';
-          note.textContent = 'Lời chúc đã đến với hai đứa mình.';
-          setTimeout(() => { btn.dataset.state = ''; btn.disabled = false; }, 2400);
-        };
-        serve(btn, c, land);
-      };
+      const t0 = Date.now();
+      const done = () => setTimeout(() => {
+        form.reset();
+        btn.dataset.state = 'done';
+        note.textContent = 'Lời chúc đã đến với hai đứa mình.';
+        setTimeout(() => { btn.dataset.state = ''; btn.disabled = false; note.textContent = ''; }, 2800);
+      }, Math.max(0, 700 - (Date.now() - t0)));
       (net ? fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(w) }) : Promise.reject())
         .then(getJSON).then(done)
         .catch(() => { try { const a = local(); a.unshift(w); localStorage.setItem(KEY, JSON.stringify(a.slice(0, 50))); } catch (x) {} done(); });
@@ -725,7 +619,6 @@ class Invite {
       if (io) io.disconnect();
       clearTimeout(loadT);
       if (form) { form.removeEventListener('submit', onSend); form.removeEventListener('click', onFill); }
-      if (more) more.removeEventListener('click', onMore);
       cancelAnimationFrame(countRaf);
     };
   }
