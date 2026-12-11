@@ -39,7 +39,7 @@ h2,p{hyphens:none}
 .stage{position:sticky;top:0;height:844px;overflow:hidden}
 .sA{--a:clamp(0,calc(var(--p) / .295),1);--c:clamp(0,calc((var(--p) - .407) / .225),1);--k:clamp(0,calc((var(--p) - .712) / .24),1);
  --k1:clamp(0,calc(var(--k) / .42),1);--k2:clamp(0,calc((var(--k) - .5) / .46),1)}
-/* mành giấy: tấm kem dâng lên phủ kín màn, rồi cuộn tròn lên như mành, để lộ nền phần hai họ bên dưới */
+/* tấm kem dâng lên phủ kín màn, rồi nền vàng cát của phần hai họ dâng lên theo một mép sóng mềm */
 .env{position:absolute;left:0;width:390px;pointer-events:none}
 /* rèm phủ: tấm nền buông từ trên xuống, chậm dần như vải nặng */
 .drop{animation:drop 1.5s cubic-bezier(.6,0,.2,1) .2s both}
@@ -132,7 +132,7 @@ body{overflow:hidden;display:grid;place-items:center}
 <section data-scene="" data-magnet="ends" class="sA" style="height: 3344px">
 <div class="stage">
 <div class="env" aria-hidden="true" style="top: 0; height: 844px; background: #DCC6A8; opacity: clamp(0, calc((var(--k1) - .97) * 40), 1)"></div>
-<div style="position: absolute; inset: 0; clip-path: inset(0 0 calc(var(--k2) * 100%) 0)">
+<div style="position: absolute; inset: 0">
 <div class="env" aria-hidden="true" style="top: 384px; height: 1300px; transform: translateY(calc((1 - var(--c)) * 470px - var(--k1) * 790px))"><svg width="390" height="460" viewBox="0 0 390 460" preserveAspectRatio="none" style="position: absolute; top: 0; left: 0"><path d="M0 120 C 140 86, 280 168, 390 390 V460 H0 Z" fill="#F3EAE4"></path></svg><div style="position: absolute; top: 459px; left: 0; right: 0; bottom: 0; background: #F3EAE4"></div></div>
 <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 460px; transform: translateY(calc((1 - var(--c)) * 470px - var(--k1) * 170px))">
 <svg aria-hidden="true" width="390" height="460" viewBox="0 0 390 460" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M0 120 C 140 86, 280 168, 390 390 V460 H0 Z" fill="#F3EAE4"></path></svg>
@@ -142,7 +142,7 @@ body{overflow:hidden;display:grid;place-items:center}
 </div>
 </div>
 </div>
-<div class="env" aria-hidden="true" style="top: -17px; height: 34px; border-radius: 17px; background: linear-gradient(#C9B8AA, #EADFD6 30%, #FFF9F3 52%, #E4D6CB 74%, #B49E8C); box-shadow: 0 12px 20px rgba(92, 60, 36, .22); transform: translateY(calc((1 - var(--k2)) * 844px)) scaleY(calc(.4 + var(--k2) * .75)); opacity: calc(clamp(0, var(--k2) * 30, 1) * (1 - clamp(0, calc((var(--k2) - .97) * 33), 1)))"></div>
+<svg class="env" aria-hidden="true" width="390" height="1100" viewBox="0 0 390 1100" style="top: 0; height: 1100px; overflow: visible; transform: translateY(calc(844px - var(--k2) * 1000px))"><defs><clipPath id="rise"><path d="M0 70 C 110 8, 250 132, 390 46 V1100 H0 Z"></path></clipPath><filter id="riseb" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter></defs><path d="M0 70 C 110 8, 250 132, 390 46 V1100 H0 Z" fill="#DCC6A8"></path><path clip-path="url(#rise)" d="M-20 70 C 110 8, 250 132, 410 46" fill="none" stroke="#6E4E34" stroke-opacity=".2" stroke-width="22" filter="url(#riseb)"></path></svg>
 <div style="position: absolute; top: 0; left: 0; width: 390px; height: 1064px; transform: translateY(calc(var(--a) * -1080px))">
 <div class="drop" style="position: absolute; inset: 0">
 <div style="position: absolute; top: 0; left: 0; width: 390px; height: 844px; background: #6B2335">
