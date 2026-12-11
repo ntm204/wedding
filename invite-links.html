@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tạo link mời · Tuấn Minh và Thu Thủy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500&family=Ephesis&family=Newsreader:ital,opsz,wght@0,6..72,300..400;1,6..72,300..400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--plum:#6B2335;--paper:#F3EAE4;--sand:#DCC6A8;--ink:#3A1520;--line:rgba(107,35,53,.22)}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px;background:var(--paper);color:var(--ink);min-height:100vh}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:40px;max-width:1200px;margin:0 auto;padding:40px 28px 80px}
+@media (max-width:960px){.wrap{grid-template-columns:1fr}.phone{display:none}}
+h1{font-family:"Newsreader",serif;font-weight:300;font-size:44px;line-height:1.05;color:var(--plum);letter-spacing:-.015em}
+h1 em{font-style:italic}
+.sub{margin-top:10px;opacity:.75;line-height:1.6;max-width:560px}
+label,.lb{display:block;font-size:12px;letter-spacing:.06em;margin:26px 0 8px;color:var(--plum);opacity:.85}
+input,textarea,select{width:100%;font:inherit;font-size:15px;padding:11px 13px;border:1px solid var(--line);border-radius:2px;background:#fffaf6;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(107,35,53,.35);outline-offset:1px}
+textarea{min-height:150px;line-height:1.6;resize:vertical}
+.hint{font-size:12px;opacity:.65;margin-top:6px;line-height:1.5}
+.row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 18px;border:1px solid var(--plum);border-radius:2px;background:var(--plum);color:var(--paper);cursor:pointer}
+button.o{background:transparent;color:var(--plum)}
+button:hover{filter:brightness(1.08)}
+.count{font-size:13px;opacity:.7;margin-left:auto}
+.list{margin-top:26px;display:grid;gap:12px}
+.it{background:#fffaf6;border:1px solid var(--line);padding:16px 16px 14px;cursor:pointer}
+.it.on{border-color:var(--plum);box-shadow:0 0 0 1px var(--plum)}
+.it .top{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.it b{font-family:"Ephesis",serif;font-weight:400;font-size:30px;line-height:1.1;color:var(--plum)}
+.tag{font-size:11px;letter-spacing:.05em;padding:3px 8px;border-radius:999px;background:var(--sand);color:var(--plum);white-space:nowrap}
+.it .url{display:block;font-size:12px;opacity:.55;word-break:break-all;margin-top:4px}
+.it textarea{min-height:64px;margin-top:10px;font-family:"Newsreader",serif;font-style:italic;font-size:17px;line-height:1.45}
+.it .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.it .acts button{min-height:38px;font-size:13px;padding:0 12px}
+.phone{position:sticky;top:24px;height:calc(100vh - 48px);max-height:880px;display:flex;flex-direction:column;align-items:center}
+.phone .bar{display:flex;gap:8px;align-items:center;width:390px;margin-bottom:10px}
+.phone .bar select{width:auto;flex:1;padding:8px 10px;font-size:13px}
+.phone .bar span{font-size:12px;opacity:.7;white-space:nowrap}
+.phone .f{width:390px;flex:1;border:10px solid var(--ink);border-radius:40px;overflow:hidden;background:var(--plum)}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.phone p{font-size:12px;opacity:.65;margin-top:10px;text-align:center}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--plum);color:var(--paper);padding:11px 20px;transition:transform .3s;font-size:14px}
+.toast.on{transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main>
+    <h1>Tạo link mời <em>cho từng người</em></h1>
+    <p class="sub">Mỗi người một link riêng: tên họ hiện ngay trên thiệp. Với bạn thân, thêm một lời nhắn riêng, thiệp sẽ có một tấm thư nhỏ chỉ người đó thấy.</p>
+
+    <label for="base">Địa chỉ thiệp</label>
+    <input id="base" inputmode="url" spellcheck="false">
+    <p class="hint">Sau khi có tên miền, sửa thành địa chỉ thật, ví dụ https://minhvathuy.com/</p>
+
+    <label for="names">Danh sách khách, mỗi dòng một người</label>
+    <textarea id="names" spellcheck="false" placeholder="Anh Hùng &amp; chị Lan&#10;Cô Mai cùng gia đình&#10;Bạn Tuấn | Nhớ đến sớm phụ tụi mình đón khách nha!"></textarea>
+    <p class="hint">Muốn gửi kèm lời nhắn riêng: viết sau dấu <b>|</b> như dòng cuối ví dụ, hoặc gõ thẳng vào ô lời nhắn của người đó bên dưới.</p>
+
+    <label for="msg">Lời mời gửi kèm khi gửi Zalo/Messenger</label>
+    <input id="msg" value="Minh &amp; Thủy trân trọng mời {ten} đến dự lễ cưới của tụi mình ngày 21.02.2027. Thiệp đây nha: {link}">
+    <p class="hint">{ten} là tên khách, {link} là link riêng của họ.</p>
+
+    <div class="row">
+      <button id="gen" type="button">Tạo link</button>
+      <button class="o" id="copyAll" type="button">Chép tất cả lời mời</button>
+      <button class="o" id="csv" type="button">Tải file Excel (.csv)</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="list" id="list"></div>
+  </main>
+
+  <aside class="phone">
+    <div class="bar">
+      <span>Xem thử lúc</span>
+      <select id="mode" aria-label="Xem thử thiệp ở giai đoạn">
+        <option value="">Theo ngày thật</option>
+        <option value="before">Trước ngày cưới</option>
+        <option value="today">Đúng ngày cưới</option>
+        <option value="after">Sau ngày cưới</option>
+      </select>
+    </div>
+    <div class="f"><iframe id="pv" title="Xem thử thiệp"></iframe></div>
+    <p id="pvName">Chọn một người để xem thử thiệp của họ</p>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Đã chép</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const base = $('#base'), names = $('#names'), msg = $('#msg'), list = $('#list'), mode = $('#mode');
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+let notes = load('tl_notes', {});
+let rows = [], cur = -1;
+
+// mở từ máy (file) thì xem thử bằng index.html; chạy trên Worker thì là trang chủ của thiệp
+base.value = localStorage.getItem('tl_base') || (location.protocol === 'file:' ? location.href.replace(/[^/]*$/, 'index.html') : location.origin + '/');
+names.value = localStorage.getItem('tl_names') || '';
+msg.value = localStorage.getItem('tl_msg') || msg.value;
+
+// lời nhắn đi trong link dạng base64url (UTF-8), thiệp tự giải
+const b64u = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const link = (n) => {
+  const b = base.value.trim();
+  const note = (notes[n] || '').trim();
+  return b + (b.includes('?') ? '&' : '?') + 'to=' + encodeURIComponent(n) + (note ? '&m=' + b64u(note) : '');
+};
+const text = (n) => msg.value.split('{ten}').join(n).split('{link}').join(link(n));
+const save = () => {
+  localStorage.setItem('tl_base', base.value);
+  localStorage.setItem('tl_names', names.value);
+  localStorage.setItem('tl_msg', msg.value);
+  localStorage.setItem('tl_notes', JSON.stringify(notes));
+};
+
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1500); }
+async function copy(t, what) {
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+  toast('Đã chép ' + (what || ''));
+}
+
+function gen() {
+  // "Tên | lời nhắn": tách lời nhắn ra ô riêng của người đó, danh sách chỉ giữ tên
+  const out = [];
+  names.value.split('\n').forEach((line) => {
+    const i = line.indexOf('|');
+    const n = (i < 0 ? line : line.slice(0, i)).trim();
+    if (!n) return;
+    if (i >= 0) { const note = line.slice(i + 1).trim(); if (note) notes[n] = note; }
+    if (!out.includes(n)) out.push(n);
+  });
+  rows = out;
+  names.value = rows.join('\n');
+  save();
+  render();
+  if (rows.length) preview(Math.min(Math.max(cur, 0), rows.length - 1));
+}
+
+function render() {
+  list.textContent = '';
+  rows.forEach((n, i) => {
+    const it = document.createElement('div'); it.className = 'it'; it.dataset.i = i;
+    const top = document.createElement('div'); top.className = 'top';
+    const b = document.createElement('b'); b.textContent = n;
+    const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = 'Có lời nhắn riêng';
+    tag.hidden = !(notes[n] || '').trim();
+    top.append(b, tag);
+    const url = document.createElement('span'); url.className = 'url'; url.textContent = link(n);
+    const ta = document.createElement('textarea');
+    ta.placeholder = 'Lời nhắn riêng cho ' + n + ' (không bắt buộc)…'; ta.value = notes[n] || ''; ta.maxLength = 600;
+    ta.setAttribute('aria-label', 'Lời nhắn riêng cho ' + n);
+    ta.addEventListener('input', () => {
+      notes[n] = ta.value; if (!ta.value.trim()) delete notes[n];
+      save(); url.textContent = link(n); tag.hidden = !ta.value.trim(); updateCount();
+    });
+    ta.addEventListener('change', () => { if (cur === i) preview(i); });
+    const acts = document.createElement('div'); acts.className = 'acts';
+    const bl = document.createElement('button'); bl.type = 'button'; bl.className = 'o'; bl.textContent = 'Chép link'; bl.dataset.c = 'l';
+    const bm = document.createElement('button'); bm.type = 'button'; bm.textContent = 'Chép lời mời'; bm.dataset.c = 'm';
+    const bv = document.createElement('button'); bv.type = 'button'; bv.className = 'o'; bv.textContent = 'Xem thử'; bv.dataset.c = 'v';
+    acts.append(bl, bm, bv);
+    it.append(top, url, ta, acts);
+    list.append(it);
+  });
+  updateCount();
+}
+
+function updateCount() {
+  const k = rows.filter((n) => (notes[n] || '').trim()).length;
+  $('#count').textContent = rows.length ? rows.length + ' khách' + (k ? ', ' + k + ' có lời nhắn riêng' : '') : '';
+}
+
+function preview(i) {
+  cur = i;
+  document.querySelectorAll('.it').forEach((e) => e.classList.toggle('on', +e.dataset.i === i));
+  const m = mode.value ? '&mode=' + mode.value : '';
+  $('#pv').src = link(rows[i]) + m;
+  $('#pvName').textContent = 'Đang xem thiệp của: ' + rows[i];
+}
+
+list.addEventListener('click', (e) => {
+  const it = e.target.closest('.it'); if (!it) return;
+  const i = +it.dataset.i, c = e.target.dataset.c;
+  if (c === 'l') return copy(link(rows[i]), 'link');
+  if (c === 'm') return copy(text(rows[i]), 'lời mời');
+  if (e.target.tagName === 'TEXTAREA') return;
+  preview(i);
+});
+$('#gen').addEventListener('click', gen);
+msg.addEventListener('input', save);
+base.addEventListener('change', () => { save(); render(); if (cur >= 0 && rows[cur]) preview(cur); });
+mode.addEventListener('change', () => { if (cur >= 0 && rows[cur]) preview(cur); else $('#pv').src = base.value + (mode.value ? '?mode=' + mode.value : ''); });
+$('#copyAll').addEventListener('click', () => rows.length && copy(rows.map(text).join('\n\n'), 'tất cả lời mời'));
+$('#csv').addEventListener('click', () => {
+  if (!rows.length) return;
+  const q = (s) => '"' + String(s).replace(/"/g, '""') + '"';
+  const csv = '﻿Tên khách,Lời nhắn riêng,Link,Lời mời\n' + rows.map((n) => [n, notes[n] || '', link(n), text(n)].map(q).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'link-moi-khach.csv'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+if (names.value.trim()) gen(); else $('#pv').src = base.value;
+</script>
+</body>
+</html>
