@@ -110,6 +110,18 @@ h2,p{hyphens:none}
 .live{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid rgba(243,234,228,.32);border-radius:999px;font-size:12px;letter-spacing:.08em}
 .live i{width:7px;height:7px;border-radius:50%;background:var(--dot,#CDB28A);animation:live 1.8s ease-in-out infinite}
 @keyframes live{50%{opacity:.25;transform:scale(.65)}}
+/* hero: khung vòm chỉ vàng tự vẽ từ hai chân lên đỉnh, gặp nhau thì quả cầu nhỏ hiện trên đỉnh */
+.arc{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 3s cubic-bezier(.45,.05,.25,1) 1.1s}
+[data-in] .arc{stroke-dashoffset:0}
+.orn{opacity:0;transform:translateY(8px);transition:opacity 1.2s ease 3.6s,transform 1.6s cubic-bezier(.2,.7,.1,1) 3.6s}
+[data-in] .orn{opacity:1;transform:none}
+.cap{font-size:10.5px;letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase}
+.hl{display:inline-block;width:30px;height:1px;background:currentColor;vertical-align:middle;opacity:.45;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.2,.7,.1,1)}
+[data-in] .hl{transform:scaleX(1)}
+.fd{opacity:0;transform:translateY(10px);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.7,.1,1)}
+[data-in] .fd{opacity:var(--o,1);transform:none}
+.cue{display:block;width:1px;height:30px;margin:10px auto 0;background:currentColor;opacity:.55;transform-origin:50% 0;animation:cue 2.4s cubic-bezier(.6,0,.3,1) 5s infinite both}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:50% 0}45%{transform:scaleY(1);transform-origin:50% 0}55%{transform:scaleY(1);transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
 .roll{-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 
 html,body{height:100%}
@@ -146,13 +158,28 @@ body{overflow:hidden;display:grid;place-items:center}
 <div style="position: absolute; top: 0; left: 0; width: 390px; height: 1064px; transform: translateY(calc(var(--a) * -1080px))">
 <div class="drop" style="position: absolute; inset: 0">
 <div style="position: absolute; top: 0; left: 0; width: 390px; height: 844px; background: #6B2335">
-<div class="only-today"><div data-reveal="load" style="position: absolute; top: 150px; left: 0; right: 0; text-align: center"><span class="live rf" style="--dot: #CDB28A; transition-delay: 1s"><i></i>Đám cưới đang diễn ra</span></div></div>
-<div data-reveal="load" style="position: absolute; top: 250px; left: 24px; right: 24px; display: flex; flex-direction: column; gap: 14px">
-<div style="align-self: flex-start; position: relative"><div class="sn wr" style="font-size: 68px; transition-duration: 1.5s; transition-delay: 1.3s">Tuấn Minh</div><i class="nib" aria-hidden="true" style="--ink: #CDB28A; animation-duration: 1.5s; animation-delay: 1.3s"></i></div>
-<div style="text-align: center"><span class="dm br" style="--o: .7; font-size: 21px; font-style: italic; transition-delay: 2.4s">và</span></div>
-<div style="align-self: flex-end; position: relative"><div class="sn wr" style="font-size: 68px; transition-duration: 1.5s; transition-delay: 2.6s">Thu Thủy</div><i class="nib" aria-hidden="true" style="--ink: #CDB28A; animation-duration: 1.5s; animation-delay: 2.6s"></i></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(85% 50% at 50% 42%, rgba(243, 234, 228, .1), rgba(243, 234, 228, 0) 72%)"></div>
+<div data-grain="" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: .06; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .1 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E&quot;); background-size: 180px 180px; transform: translateZ(0)"></div>
+<div data-reveal="load" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><svg width="390" height="844" viewBox="0 0 390 844" fill="none" stroke="#CDB28A" stroke-linecap="round" style="position: absolute; inset: 0; -webkit-mask-image: linear-gradient(#000 78%, transparent 93%); mask-image: linear-gradient(#000 78%, transparent 93%)">
+<path class="arc" pathLength="1" d="M30 770 V302 A165 165 0 0 1 195 137" stroke-width="1"></path>
+<path class="arc" pathLength="1" d="M360 770 V302 A165 165 0 0 0 195 137" stroke-width="1"></path>
+<path class="arc" pathLength="1" d="M39 770 V302 A156 156 0 0 1 195 146" stroke-width=".7" opacity=".45" style="transition-delay: 1.4s"></path>
+<path class="arc" pathLength="1" d="M351 770 V302 A156 156 0 0 0 195 146" stroke-width=".7" opacity=".45" style="transition-delay: 1.4s"></path>
+<g class="orn" stroke-width="1" stroke-linejoin="round"><path d="M187 104 L191.5 124 M195 101 V123.5 M203 104 L198.5 124 M186 104 Q195 98 204 104" opacity=".8"></path><path d="M190.5 124.5 H199.5 C 199.5 131, 190.5 131, 190.5 124.5 Z" fill="#CDB28A"></path></g>
+</svg></div>
+<div data-reveal="load" style="position: absolute; top: 186px; left: 0; right: 0; text-align: center; color: #CDB28A"><span class="cap br" style="--o: .9; transition-delay: 1.5s">Lễ thành hôn</span></div>
+<div class="only-today"><div data-reveal="load" style="position: absolute; top: 52px; left: 0; right: 0; text-align: center"><span class="live rf" style="--dot: #CDB28A; transition-delay: 1s"><i></i>Đám cưới đang diễn ra</span></div></div>
+<div data-reveal="load" style="position: absolute; top: 258px; left: 54px; right: 54px; display: flex; flex-direction: column; gap: 12px">
+<div style="align-self: flex-start; position: relative"><div class="sn wr" style="font-size: 64px; transition-duration: 1.5s; transition-delay: 1.3s">Tuấn Minh</div><i class="nib" aria-hidden="true" style="--ink: #CDB28A; animation-duration: 1.5s; animation-delay: 1.3s"></i></div>
+<div style="text-align: center; color: #CDB28A"><span class="hl" style="transition-delay: 2.3s"></span><span class="dm br" style="--o: .85; font-size: 21px; font-style: italic; margin: 0 14px; transition-delay: 2.4s; color: #F3EAE4">và</span><span class="hl" style="transition-delay: 2.3s"></span></div>
+<div style="align-self: flex-end; position: relative"><div class="sn wr" style="font-size: 64px; transition-duration: 1.5s; transition-delay: 2.6s">Thu Thủy</div><i class="nib" aria-hidden="true" style="--ink: #CDB28A; animation-duration: 1.5s; animation-delay: 2.6s"></i></div>
 </div>
-<div data-reveal="load" style="position: absolute; bottom: 44px; left: 0; right: 0"><div style="text-align: center"><span class="num br" style="--o: .85; font-size: 17px; transition-delay: 3.6s">21.02.2027</span></div></div>
+<div data-reveal="load" style="position: absolute; top: 566px; left: 54px; right: 54px; text-align: center">
+<div style="color: #CDB28A"><span class="hl" style="transition-delay: 3.4s"></span><span class="cap br" style="--o: .9; margin-left: 14px; margin-right: calc(14px - .42em); transition-delay: 3.4s">Chủ nhật</span><span class="hl" style="transition-delay: 3.4s"></span></div>
+<div class="num fd" style="margin-top: 14px; font-size: 40px; letter-spacing: .04em; line-height: 1; transition-delay: 3.7s">21.02.2027</div>
+<div class="dm fd" style="--o: .7; margin-top: 12px; font-size: 14px; font-style: italic; transition-delay: 4s">16 tháng Giêng, Đinh Mùi</div>
+</div>
+<div data-reveal="load" style="position: absolute; bottom: 26px; left: 0; right: 0; text-align: center; color: #F3EAE4"><span class="fd" style="--o: .6; display: block; font-size: 10px; letter-spacing: .32em; margin-right: -.32em; text-transform: uppercase; transition-delay: 4.6s">Cuộn để mở thiệp<i class="cue"></i></span></div>
 </div>
 <svg class="hem" aria-hidden="true" width="390" height="221" viewBox="0 0 390 221" preserveAspectRatio="none" style="position: absolute; top: 843px; left: 0; width: 390px; height: 221px; overflow: visible"><path d="M0 0 H390 V118 C 300 228, 170 48, 0 208 Z" fill="#2A0C14" opacity=".22"></path><path d="M0 0 H390 V110 C 300 220, 170 40, 0 200 Z" fill="#6B2335"></path></svg>
 </div>
