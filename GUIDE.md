@@ -89,3 +89,4 @@ Chưa có tên miền vẫn dùng được ngay địa chỉ `wedding.<tên-tài
 - Gói miễn phí của Cloudflare cho 100.000 lượt mở mỗi ngày, quá đủ cho một đám cưới.
 - Ảnh xem trước trên Zalo hay Facebook có thể bị lưu bản cũ vài ngày sau khi đổi. Muốn làm mới trên Facebook: vào developers.facebook.com/tools/debug, dán link và bấm **Scrape Again**.
 - Hình người đánh cầu lấy từ Vecteezy.com, bản miễn phí yêu cầu ghi nguồn. Thiệp hiện không ghi nguồn, nên nếu chưa có gói Pro thì cân nhắc mua để dùng đúng giấy phép.
+- Mặt trống đồng và 16 chim Lạc ở màn đầu lấy từ bản vẽ "Trống đồng Đông Sơn.svg" của Tom Mai trên Wikimedia Commons (commons.wikimedia.org/wiki/File:Trống_đồng_Đông_Sơn.svg), thuộc phạm vi công cộng (Public domain), dùng tự do không cần ghi nguồn.
