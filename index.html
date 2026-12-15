@@ -110,25 +110,6 @@ h2,p{hyphens:none}
 .live{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid rgba(243,234,228,.32);border-radius:999px;font-size:12px;letter-spacing:.08em}
 .live i{width:7px;height:7px;border-radius:50%;background:var(--dot,#CDB28A);animation:live 1.8s ease-in-out infinite}
 @keyframes live{50%{opacity:.25;transform:scale(.65)}}
-/* hero: sân cầu nhìn từ trên xuống, nét sân tự kẻ; quả cầu bay từ sân chú rể qua lưới, đáp xuống sân cô dâu */
-.pl{display:inline-block;padding:0 12px}
-.rally{position:absolute;left:0;top:0;width:0;height:0;offset-path:path('M96 292 L290 694');offset-rotate:0deg;offset-distance:0%;opacity:0}
-[data-in] .rally{animation:rally 1.7s cubic-bezier(.35,.1,.45,1) 3.3s both}
-@keyframes rally{0%{offset-distance:0%;opacity:0}6%{opacity:1}100%{offset-distance:100%;opacity:1}}
-.rs{position:absolute;left:-5px;top:-2px;width:10px;height:4px;border-radius:50%;background:#2A0C14;opacity:.45}
-.rb{position:absolute;left:-11px;top:-7px;transform:rotate(68deg)}
-[data-in] .rb{animation:rb 1.7s cubic-bezier(.35,.1,.45,1) 3.3s both}
-@keyframes rb{0%{transform:translateY(-6px) rotate(68deg) scale(1)}50%{transform:translateY(-58px) rotate(68deg) scale(1.45)}100%{transform:translateY(0) rotate(68deg) scale(1)}}
-.land{position:absolute;left:290px;top:694px;width:26px;height:26px;margin:-13px 0 0 -13px;border:1px solid #CDB28A;border-radius:50%;opacity:0;transform:scale(.2)}
-[data-in] .land{animation:land 1.4s cubic-bezier(.2,.7,.1,1) 4.95s both}
-@keyframes land{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(1.6)}}
-.arc{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 3s cubic-bezier(.45,.05,.25,1) 1.1s}
-[data-in] .arc{stroke-dashoffset:0}
-.cap{font-size:10.5px;letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase}
-.hl{display:inline-block;width:30px;height:1px;background:currentColor;vertical-align:middle;opacity:.45;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.2,.7,.1,1)}
-[data-in] .hl{transform:scaleX(1)}
-.fd{opacity:0;transform:translateY(10px);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.7,.1,1)}
-[data-in] .fd{opacity:var(--o,1);transform:none}
 .roll{-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
 
 html,body{height:100%}
@@ -165,28 +146,13 @@ body{overflow:hidden;display:grid;place-items:center}
 <div style="position: absolute; top: 0; left: 0; width: 390px; height: 1064px; transform: translateY(calc(var(--a) * -1080px))">
 <div class="drop" style="position: absolute; inset: 0">
 <div style="position: absolute; top: 0; left: 0; width: 390px; height: 844px; background: #6B2335">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(80% 46% at 50% 50%, rgba(243, 234, 228, .08), rgba(243, 234, 228, 0) 72%)"></div>
-<div data-grain="" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; opacity: .06; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .1 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E&quot;); background-size: 180px 180px; transform: translateZ(0)"></div>
-<!-- sân cầu nhìn từ trên xuống: tên chú rể một bên lưới, cô dâu bên kia; quả cầu bay qua lưới sang sân cô dâu -->
-<div data-reveal="load" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><svg width="390" height="844" viewBox="0 0 390 844" fill="none" stroke="#CDB28A" stroke-width="1" style="position: absolute; inset: 0; opacity: .7"><defs><mask id="courtcut" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="844"><rect width="390" height="844" fill="#fff"></rect><rect x="136" y="66" width="118" height="30" rx="15" fill="#000"></rect><rect x="63" y="146" width="264" height="122" rx="40" fill="#000"></rect><rect x="164" y="404" width="62" height="36" rx="18" fill="#000"></rect><rect x="63" y="552" width="264" height="122" rx="40" fill="#000"></rect><rect x="116" y="746" width="158" height="40" rx="20" fill="#000"></rect></mask></defs><g mask="url(#courtcut)"><path class="arc" pathLength="1" d="M30 59 H360 V785 H30 Z" style="transition-delay: .9s"></path><path class="arc" pathLength="1" d="M55 59 V785 M335 59 V785" style="transition-delay: 1.1s"></path><path class="arc" pathLength="1" d="M30 100 H360 M30 744 H360" style="transition-delay: 1.3s"></path><path class="arc" pathLength="1" d="M30 315 H360 M30 529 H360" style="transition-delay: 1.2s"></path><path class="arc" pathLength="1" d="M195 59 V315 M195 529 V785" style="transition-delay: 1.4s"></path>
-<g class="fd" style="--o: 1; transition-delay: 1.9s"><g stroke-width=".6" opacity=".35"><path d="M36 416 V428"></path><path d="M42 416 V428"></path><path d="M48 416 V428"></path><path d="M54 416 V428"></path><path d="M60 416 V428"></path><path d="M66 416 V428"></path><path d="M72 416 V428"></path><path d="M78 416 V428"></path><path d="M84 416 V428"></path><path d="M90 416 V428"></path><path d="M96 416 V428"></path><path d="M102 416 V428"></path><path d="M108 416 V428"></path><path d="M114 416 V428"></path><path d="M120 416 V428"></path><path d="M126 416 V428"></path><path d="M132 416 V428"></path><path d="M138 416 V428"></path><path d="M144 416 V428"></path><path d="M150 416 V428"></path><path d="M156 416 V428"></path><path d="M162 416 V428"></path><path d="M168 416 V428"></path><path d="M174 416 V428"></path><path d="M180 416 V428"></path><path d="M186 416 V428"></path><path d="M192 416 V428"></path><path d="M198 416 V428"></path><path d="M204 416 V428"></path><path d="M210 416 V428"></path><path d="M216 416 V428"></path><path d="M222 416 V428"></path><path d="M228 416 V428"></path><path d="M234 416 V428"></path><path d="M240 416 V428"></path><path d="M246 416 V428"></path><path d="M252 416 V428"></path><path d="M258 416 V428"></path><path d="M264 416 V428"></path><path d="M270 416 V428"></path><path d="M276 416 V428"></path><path d="M282 416 V428"></path><path d="M288 416 V428"></path><path d="M294 416 V428"></path><path d="M300 416 V428"></path><path d="M306 416 V428"></path><path d="M312 416 V428"></path><path d="M318 416 V428"></path><path d="M324 416 V428"></path><path d="M330 416 V428"></path><path d="M336 416 V428"></path><path d="M342 416 V428"></path><path d="M348 416 V428"></path><path d="M354 416 V428"></path></g><path d="M30 416 H360" stroke-width="1.4"></path><path d="M30 428 H360" stroke-width=".6" opacity=".5"></path><circle cx="30" cy="422" r="2.6" fill="#CDB28A" stroke="none"></circle><circle cx="360" cy="422" r="2.6" fill="#CDB28A" stroke="none"></circle></g></g>
-</svg>
-<div class="rally"><i class="rs"></i><div class="rb"><svg width="22" height="14" viewBox="-11 -7 22 14" fill="none" stroke="#F3EAE4" stroke-width="1.2" stroke-linejoin="round" style="display: block"><path d="M5 -2.6 L-9 -6 L-9 6 L5 2.6 Z M-9 -2 L5 -1 M-9 2 L5 1"></path><circle cx="7.4" cy="0" r="3.2" fill="#CDB28A" stroke="none"></circle></svg></div></div>
-<i class="land"></i>
+<div class="only-today"><div data-reveal="load" style="position: absolute; top: 150px; left: 0; right: 0; text-align: center"><span class="live rf" style="--dot: #CDB28A; transition-delay: 1s"><i></i>Đám cưới đang diễn ra</span></div></div>
+<div data-reveal="load" style="position: absolute; top: 250px; left: 24px; right: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="align-self: flex-start; position: relative"><div class="sn wr" style="font-size: 68px; transition-duration: 1.5s; transition-delay: 1.3s">Tuấn Minh</div><i class="nib" aria-hidden="true" style="--ink: #CDB28A; animation-duration: 1.5s; animation-delay: 1.3s"></i></div>
+<div style="text-align: center"><span class="dm br" style="--o: .7; font-size: 21px; font-style: italic; transition-delay: 2.4s">và</span></div>
+<div style="align-self: flex-end; position: relative"><div class="sn wr" style="font-size: 68px; transition-duration: 1.5s; transition-delay: 2.6s">Thu Thủy</div><i class="nib" aria-hidden="true" style="--ink: #CDB28A; animation-duration: 1.5s; animation-delay: 2.6s"></i></div>
 </div>
-<div data-reveal="load" style="position: absolute; top: 70px; left: 0; right: 0; text-align: center; color: #CDB28A"><span class="pl"><span class="cap br" style="--o: .95; transition-delay: 1.5s">Lễ thành hôn</span></span></div>
-<div class="only-today"><div data-reveal="load" style="position: absolute; top: 104px; left: 0; right: 0; text-align: center"><span class="live rf" style="--dot: #CDB28A; transition-delay: 1s"><i></i>Đám cưới đang diễn ra</span></div></div>
-<div data-reveal="load" style="position: absolute; top: 160px; left: 0; right: 0; text-align: center">
-<p class="cap fd" style="--o: .55; font-size: 9.5px; transition-delay: 2s">Chú rể</p>
-<div style="display: inline-block; position: relative; margin-top: 6px; padding: 0 14px"><div class="sn wr" style="font-size: 57px; transition-duration: 1.5s; transition-delay: 1.3s">Tuấn Minh</div><i class="nib" aria-hidden="true" style="--ink: #CDB28A; animation-duration: 1.5s; animation-delay: 1.3s"></i></div>
-</div>
-<div data-reveal="load" style="position: absolute; top: 407px; left: 0; right: 0; text-align: center"><span class="pl" style="padding: 0 16px"><span class="dm br" style="--o: .9; font-size: 21px; font-style: italic; line-height: 30px; transition-delay: 2.4s">và</span></span></div>
-<div data-reveal="load" style="position: absolute; top: 560px; left: 0; right: 0; text-align: center">
-<div style="display: inline-block; position: relative; padding: 0 14px"><div class="sn wr" style="font-size: 57px; transition-duration: 1.5s; transition-delay: 2.6s">Thu Thủy</div><i class="nib" aria-hidden="true" style="--ink: #CDB28A; animation-duration: 1.5s; animation-delay: 2.6s"></i></div>
-<p class="cap fd" style="--o: .55; margin-top: 6px; font-size: 9.5px; transition-delay: 3s">Cô dâu</p>
-</div>
-<div data-reveal="load" style="position: absolute; top: 752px; left: 0; right: 0; text-align: center"><span class="pl" style="padding: 0 14px"><span class="num fd" style="display: inline-block; font-size: 22px; letter-spacing: .06em; line-height: 26px; transition-delay: 3.8s">21.02.2027</span></span></div>
-<div data-reveal="load" style="position: absolute; top: 803px; left: 0; right: 0; text-align: center; color: #CDB28A"><span class="dm fd" style="--o: .85; display: inline-block; font-size: 13px; font-style: italic; transition-delay: 4.1s">Chủ nhật, 16 tháng Giêng, Đinh Mùi</span></div>
+<div data-reveal="load" style="position: absolute; bottom: 44px; left: 0; right: 0"><div style="text-align: center"><span class="num br" style="--o: .85; font-size: 17px; transition-delay: 3.6s">21.02.2027</span></div></div>
 </div>
 <svg class="hem" aria-hidden="true" width="390" height="221" viewBox="0 0 390 221" preserveAspectRatio="none" style="position: absolute; top: 843px; left: 0; width: 390px; height: 221px; overflow: visible"><path d="M0 0 H390 V118 C 300 228, 170 48, 0 208 Z" fill="#2A0C14" opacity=".22"></path><path d="M0 0 H390 V110 C 300 220, 170 40, 0 200 Z" fill="#6B2335"></path></svg>
 </div>
