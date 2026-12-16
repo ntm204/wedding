@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Tuấn Minh và Thu Thủy · 21.02.2027</title>
 <meta name="description" content="Trân trọng kính mời bạn đến chung vui cùng chúng mình, Chủ nhật 21.02.2027.">
 <meta name="theme-color" content="#4E0C1C">
@@ -36,7 +36,7 @@ h2,p{hyphens:none}
 .sm{font-size:12.5px;line-height:1.5;letter-spacing:.03em;font-weight:500;opacity:.86}
 .sc{scrollbar-width:none;overscroll-behavior:contain}.sc::-webkit-scrollbar{display:none}
 [data-scene]{--p:0;position:relative}
-.stage{position:sticky;top:0;height:844px;overflow:hidden}
+.stage{position:sticky;top:0;height:var(--vh,844px);overflow:hidden}
 .sA{--a:clamp(0,calc(var(--p) / .9213),1);--c:clamp(0,calc((var(--p) - .6201) / .3433),1);--k:0;
  --k1:clamp(0,calc(var(--k) / .42),1);--k2:clamp(0,calc((var(--k) - .5) / .46),1)}
 /* tấm kem dâng lên phủ kín màn, rồi nền vàng cát của phần hai họ dâng lên theo một mép sóng mềm */
@@ -126,6 +126,16 @@ h2,p{hyphens:none}
 .fam .fpar::after{content:"";position:absolute;left:50%;top:2px;bottom:4px;width:1px;background:linear-gradient(rgba(78,12,28,0),rgba(78,12,28,.35) 30%,rgba(78,12,28,.35) 70%,rgba(78,12,28,0));transform:scaleY(var(--e,1))}
 .fam .fk{margin:0;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
 .fam .fp{margin:8px 0 0;font-size:14px;line-height:1.62}
+/* khung theo máy: cảnh 844px căn giữa trong màn hình thấp hơn */
+.sly{transform-origin:0 0;translate:0 var(--sy,0px);scale:var(--ss,1)}
+.sD .stage>*{translate:0 calc(var(--dy,0px) / 2)}
+[data-lens] [data-name]{translate:0 calc(var(--dy,0px) / 2)}
+.sA .cv::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:140px;background:#4E0C1C}
+/* chạm: không loé ô xám, không chờ nhấp đúp */
+*{-webkit-tap-highlight-color:transparent}
+a,button,input,textarea,label,.tap,.go{touch-action:manipulation}
+/* điện thoại: bỏ những thứ phải vẽ lại từng khung (vòng trong mặt trống tự xoay, mờ nhoè tiêu đề) — cả mặt trống vẫn xoay bằng lớp ghép */
+@media (pointer:coarse){.drum .bd>g{animation:none!important}.sS [data-track][style*="filter"]{filter:none!important}}
 /* lời chúc */
 .fi{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:13px 14px;border:0;border-radius:2px;background:rgba(244,238,227,.08);color:#F4EEE3;font:16px/1.4 'Be Vietnam Pro',system-ui,sans-serif;outline:none;transition:background .3s}
 .fi:focus{background:rgba(244,238,227,.15)}
@@ -232,7 +242,7 @@ h2,p{hyphens:none}
 .sS .stage,.sD .stage,[data-pin]{background-image:radial-gradient(140% 60% at 50% -8%,rgba(255,214,190,.10),rgba(255,214,190,0) 60%),radial-gradient(120% 70% at 50% 112%,rgba(18,1,6,.42),rgba(18,1,6,0) 62%)!important}
 [data-lt]{text-rendering:optimizeLegibility}
 
-html,body{height:100%}
+html,body{height:100%;overflow:hidden}
 body{overflow:hidden;display:grid;place-items:center}
 #fit{flex:none;width:390px;height:844px;overflow:hidden;position:relative;z-index:1}
 #side{position:fixed;inset:0;background:#4E0C1C  center / cover no-repeat}
@@ -242,21 +252,21 @@ body{overflow:hidden;display:grid;place-items:center}
 <body>
 <div id="side" aria-hidden="true"></div>
 <div id="fit">
-<div data-mode="before" data-g="0" data-n="0" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #4E0C1C; color: #F4EEE3; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-weight: 400">
+<div data-mode="before" data-g="0" data-n="0" style="position: relative; width: 390px; height: var(--vh, 844px); --dy: calc(var(--vh, 844px) - 844px); overflow: hidden; background: #4E0C1C; color: #F4EEE3; font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-weight: 400">
 <div data-scroller="" class="sc" style="position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden">
 
 <!-- ẢNH NỀN: đứng yên dưới cả thiệp, mọi section cuộn qua bên trên -->
-<div role="img" data-bg="" style="position: sticky; top: 0; width: 390px; height: 844px; margin-bottom: -844px; background: #DDD2C2  center / cover no-repeat; color: #4E0C1C; display: flex; align-items: center; justify-content: center; font-size: 13px; transform: scale(1.14); will-change: transform"></div>
+<div role="img" data-bg="" style="position: sticky; top: 0; width: 390px; height: var(--vh, 844px); margin-bottom: calc(-1 * var(--vh, 844px)); background: #DDD2C2  center / cover no-repeat; color: #4E0C1C; display: flex; align-items: center; justify-content: center; font-size: 13px; transform: scale(1.14); will-change: transform"></div>
 <!-- (phương án 1) hai vòng nhẫn nổi trên mọi lớp: hiện ra từ chữ "kính mời", rồi trôi xuống thành khung ảnh hai họ -->
 <div data-rings="" aria-hidden="true" style="position: sticky; top: 0; height: 844px; margin-bottom: -844px; z-index: 40; pointer-events: none; display: none; color: #4E0C1C"><svg width="390" height="844" viewBox="0 0 390 844" fill="none" stroke="currentColor" stroke-width="1" style="position: absolute; inset: 0; overflow: visible"><circle pathLength="1" stroke-dasharray="1 1" opacity=".55"></circle><circle pathLength="1" stroke-dasharray="1 1" opacity=".55"></circle></svg></div>
 
 <!-- 01 · Rèm phủ: mở thiệp thì tấm nền mận buông xuống phủ ảnh nền, mép sóng đung đưa rồi lặng; cuộn thì kéo lên, sóng giấy trồi lên -->
-<section data-scene="" class="sA" style="height: 1644px">
+<section data-scene="" class="sA" style="height: calc(var(--vh, 844px) + 800px)">
 <div class="stage">
-<div class="env" aria-hidden="true" style="top: 0; height: 844px; background: #EEE5D8; opacity: clamp(0, calc((var(--k1) - .97) * 40), 1)"></div>
-<svg data-silk2="" class="env" aria-hidden="true" width="390" height="1100" viewBox="0 0 390 1100" style="top: 0; height: 1100px; overflow: visible; display: none; will-change: transform; transform: translateY(calc(844px - var(--k2) * 1000px))"><path d="M0 70 C 110 8, 250 132, 390 46 V1100 H0 Z" fill="#F3ECE1"></path></svg>
-<svg data-silk="" class="env" aria-hidden="true" width="390" height="1100" viewBox="0 0 390 1100" style="top: 0; height: 1100px; overflow: visible; will-change: transform; transform: translateY(calc(844px - var(--k2) * 1000px))"><defs><clipPath id="rise"><path d="M0 70 C 110 8, 250 132, 390 46 V1100 H0 Z"></path></clipPath><filter id="riseb" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter></defs><path d="M0 70 C 110 8, 250 132, 390 46 V1100 H0 Z" fill="#EEE5D8"></path><path clip-path="url(#rise)" d="M-20 70 C 110 8, 250 132, 410 46" fill="none" stroke="#3A0814" stroke-opacity=".2" stroke-width="22" filter="url(#riseb)"></path></svg>
-<div data-heroup="" style="position: absolute; top: 0; left: 0; width: 390px; height: 1064px; transform: translateY(calc(var(--a) * -1080px))">
+<div class="env" aria-hidden="true" style="top: 0; height: var(--vh, 844px); background: #EEE5D8; opacity: clamp(0, calc((var(--k1) - .97) * 40), 1)"></div>
+<svg data-silk2="" class="env" aria-hidden="true" width="390" height="1100" viewBox="0 0 390 1100" style="top: 0; height: 1100px; overflow: visible; display: none; will-change: transform; transform: translateY(calc(var(--vh, 844px) - var(--k2) * 1000px))"><path d="M0 70 C 110 8, 250 132, 390 46 V1100 H0 Z" fill="#F3ECE1"></path></svg>
+<svg data-silk="" class="env" aria-hidden="true" width="390" height="1100" viewBox="0 0 390 1100" style="top: 0; height: 1100px; overflow: visible; will-change: transform; transform: translateY(calc(var(--vh, 844px) - var(--k2) * 1000px))"><defs><clipPath id="rise"><path d="M0 70 C 110 8, 250 132, 390 46 V1100 H0 Z"></path></clipPath><filter id="riseb" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter></defs><path d="M0 70 C 110 8, 250 132, 390 46 V1100 H0 Z" fill="#EEE5D8"></path><path clip-path="url(#rise)" d="M-20 70 C 110 8, 250 132, 410 46" fill="none" stroke="#3A0814" stroke-opacity=".2" stroke-width="22" filter="url(#riseb)"></path></svg>
+<div data-heroup="" style="position: absolute; top: 0; left: 0; width: 390px; height: 1064px; transform: translateY(calc(var(--dy, 0px) + var(--a) * (-1080px - max(0px, var(--dy, 0px)))))">
 <div class="drop" style="position: absolute; inset: 0">
 <div class="cv" style="position: absolute; top: 0; left: 0; width: 390px; height: 844px; background: #4E0C1C">
 <div class="only-today"><div data-reveal="load" style="position: absolute; top: 150px; left: 0; right: 0; text-align: center"><span class="live rf" style="--dot: #C9A66B; transition-delay: 1s"><i></i>Đám cưới đang diễn ra</span></div></div>
@@ -318,9 +328,9 @@ body{overflow:hidden;display:grid;place-items:center}
 </div>
 
 <!-- 03 · Cuộn dọc, chuyện chạy ngang; một trái cầu bay nối ba ảnh: qua ảnh 1, hoá nhẫn ở ảnh 2, hoá mái nhà ở ảnh 3 -->
-<section data-scene="" data-stops="0,.28,.64,1" class="sS" data-sh="" data-vl="" data-ix="2" style="height: 3200px">
+<section data-scene="" data-stops="0,.28,.64,1" class="sS" data-sh="" data-vl="" data-ix="2" style="height: calc(var(--vh, 844px) + 2356px)">
 <div class="stage" style="background: #4E0C1C">
-<div style="position: absolute; top: 0; left: 0; width: 1200px; height: 844px; transform: translate3d(var(--sx, 0px), 0, 0); will-change: transform">
+<div class="sly" style="position: absolute; top: 0; left: 0; width: 1200px; height: 844px; transform: translate3d(var(--sx, 0px), 0, 0); will-change: transform">
 <div data-track="" style="position: absolute; left: 24px; top: 128px; transform: translate3d(calc(var(--sx, 0px) * -.531), 0, 0); filter: blur(calc(var(--o) * 6px)); opacity: calc(1 - var(--o) * .92); will-change: transform, opacity, filter">
 <h2 class="dp" style="margin: 0; font-size: 54px; font-weight: 420; line-height: 1.04"><span class="mk"><span style="--i: .6">Chuyện</span></span><span class="mk" style="padding-left: 34px"><span style="--i: 1.6; font-style: italic">chúng mình</span></span></h2>
 </div>
@@ -353,20 +363,20 @@ body{overflow:hidden;display:grid;place-items:center}
 </section>
 
 <!-- 04 · Ngày cưới trên giấy ngà: ảnh nền lộ qua chính con số -->
-<section data-magnet="center" data-lt="" data-sh="" data-hole="" data-vl="" data-ix="3" style="position: relative; height: 844px; color: #4E0C1C">
-<svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" style="position: absolute; inset: 0">
-<mask id="day-mask"><rect width="390" height="844" fill="#fff"></rect><text x="195" y="412" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-weight="400" font-size="150" letter-spacing="-5" fill="#000">21.02</text></mask>
-<rect width="390" height="844" fill="#F4EEE3" mask="url(#day-mask)"></rect>
+<section data-magnet="center" data-lt="" data-sh="" data-hole="" data-vl="" data-ix="3" style="position: relative; height: var(--vh, 844px); overflow: hidden; color: #4E0C1C">
+<svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" style="position: absolute; left: 0; top: calc(var(--dy, 0px) / 2); overflow: visible">
+<mask id="day-mask" maskUnits="userSpaceOnUse" x="0" y="-400" width="390" height="1644"><rect y="-400" width="390" height="1644" fill="#fff"></rect><text x="195" y="412" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-weight="400" font-size="150" letter-spacing="-5" fill="#000">21.02</text></mask>
+<rect y="-400" width="390" height="1644" fill="#F4EEE3" mask="url(#day-mask)"></rect>
 </svg>
-<p data-track="" class="sm nw" style="position: absolute; top: 262px; left: 0; right: 0; text-align: center"><span class="rs" style="display: inline-block"><span class="not-after not-today">Xin giữ giúp một ngày</span><span class="only-today">Chính là hôm nay</span><span class="only-after">Ngày chúng mình về chung nhà</span></span></p>
-<div data-track="" style="position: absolute; top: 502px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+<p data-track="" class="sm nw" style="position: absolute; top: calc(262px + var(--dy, 0px) / 2); left: 0; right: 0; text-align: center"><span class="rs" style="display: inline-block"><span class="not-after not-today">Xin giữ giúp một ngày</span><span class="only-today">Chính là hôm nay</span><span class="only-after">Ngày chúng mình về chung nhà</span></span></p>
+<div data-track="" style="position: absolute; top: calc(502px + var(--dy, 0px) / 2); left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
 <div class="rs"><p class="dp nw" style="font-size: 40px">Chủ nhật</p><p class="bd nw" style="margin-top: 8px; opacity: .8">ngày 21 tháng 2, 2027</p></div>
 <div class="rs" style="--i: 1.5; text-align: right; font-size: 13px; line-height: 1.6"><p class="nw" style="opacity: .75">16 tháng Giêng, Đinh Mùi</p><p data-reveal="" data-count="" class="dm" style="margin-top: 2px; font-size: 17px; font-style: italic; font-variant-numeric: tabular-nums"><span data-countdown="" data-date="21.02.2027"></span></p></div>
 </div>
 </section>
 
 <!-- 05 · Lịch trình: trang đứng yên, giờ trôi lên, tên lễ trôi xuống -->
-<section data-scene="" data-stops="0,1" class="sD not-after" data-sh="" data-vl="" data-ix="4" style="height: 1800px">
+<section data-scene="" data-stops="0,1" class="sD not-after" data-sh="" data-vl="" data-ix="4" style="height: calc(var(--vh, 844px) + 956px)">
 <div class="stage" style="background: #4E0C1C">
 <p data-track="" class="sm" style="position: absolute; top: 120px; left: 24px"><span class="rs" style="display: inline-block">Lịch trình</span></p>
 <div class="roll" style="position: absolute; top: 170px; left: 0; width: 390px; height: 300px; overflow: hidden">
@@ -385,14 +395,14 @@ body{overflow:hidden;display:grid;place-items:center}
 </section>
 
 <!-- 06 · Hai nửa trên giấy ngà: ảnh nền lộ qua hai ô lệch nhau, khớp lại rồi nở ra cả màn hình -->
-<section data-scene="" data-lens="" data-sh="" data-hole="" data-lt="" style="height: 1800px; color: #4E0C1C">
+<section data-scene="" data-lens="" data-sh="" data-hole="" data-lt="" style="height: calc(var(--vh, 844px) + 956px); color: #4E0C1C">
 <div class="stage">
-<svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" style="position: absolute; inset: 0">
-<mask id="join-mask"><rect width="390" height="844" fill="#fff"></rect>
+<svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" style="position: absolute; left: 0; top: calc(var(--dy, 0px) / 2); overflow: visible">
+<mask id="join-mask" maskUnits="userSpaceOnUse" x="0" y="-400" width="390" height="1644"><rect y="-400" width="390" height="1644" fill="#fff"></rect>
 <rect data-half="l" x="41" y="12" width="150" height="400" fill="#000"></rect>
 <rect data-half="r" x="199" y="432" width="150" height="400" fill="#000"></rect>
 </mask>
-<rect data-veil="" width="390" height="844" fill="#F4EEE3" mask="url(#join-mask)"></rect>
+<rect data-veil="" y="-400" width="390" height="1644" fill="#F4EEE3" mask="url(#join-mask)"></rect>
 </svg>
 <p data-name="l" class="dm" style="position: absolute; left: 0; top: 0; font-size: 22px; font-style: italic; white-space: nowrap; will-change: transform, opacity">Tuấn Minh</p>
 <p data-name="r" class="dm" style="position: absolute; left: 0; top: 0; font-size: 22px; font-style: italic; white-space: nowrap; will-change: transform, opacity">Thu Thủy</p>
@@ -500,6 +510,10 @@ class Invite {
 
     const measure = () => {
       const H = sc.clientHeight, scenes = [], pts = [];
+      {
+        const so2 = sc.querySelector('.sS');
+        if (so2) { const ss = Math.min(1, (H / 2 - 10) / 359), sy = (H - 844 * ss) / 2; so2.style.setProperty('--ss', ss.toFixed(4)); so2.style.setProperty('--sy', sy.toFixed(1) + 'px'); }
+      }
       sc.querySelectorAll('[data-scene],[data-magnet]').forEach((el) => {
         if (!el.offsetHeight) return;
         const top = el.offsetTop, h = el.offsetHeight, span = h - H;
@@ -772,7 +786,7 @@ class Invite {
       const tick = (now) => {
         if (!t0) t0 = now;
         const t = (now - t0) / 1000, dt = Math.min(0.05, t - prevT); prevT = t;
-        const a = getA(), cy = 790 - a * 1080, ka = 0.85 + a * 0.09;
+        const DY = sc.clientHeight - 844, a = getA(), cy = 790 + DY - a * (1080 + Math.max(0, DY)), ka = 0.85 + a * 0.09;
         let alive = false;
         for (const b of bs) if (bird(b, t, dt, cy, ka)) alive = true;
         if (alive && t < 12) requestAnimationFrame(tick);
@@ -944,7 +958,7 @@ class Invite {
         sc.scrollTop = T; S.ty = Math.min(S.ty, T); S.lastSet = sc.scrollTop; st = sc.scrollTop;
         if (!I.locked) { I.locked = true; sc.style.overflowY = 'hidden'; }
       }
-      if (I.state === 2 && !calm && !seen) st = glide(st, T, T + G.span);
+      if (I.state === 2 && !calm && !seen && S.kind !== 'touch') st = glide(st, T, T + G.span);
       I.prev = st;
       return st;
     };
@@ -1052,6 +1066,7 @@ class Invite {
     const onWheel = (e) => {
       if (calm || e.ctrlKey) return;
       e.preventDefault();
+      S.kind = 'wheel';
       if (I.auto) return;
       const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? sc.clientHeight : 1);
       if (!flown && d > 0 && sc.scrollTop < 6) { startFlock(); return; }
@@ -1066,7 +1081,7 @@ class Invite {
       S.driving = true; S.mode = 'wheel'; S.lastInput = performance.now(); S.settled = false;
       wake();
     };
-    const onTouchStart = (e) => { GL.ty = e.touches && e.touches[0] ? e.touches[0].clientY : null; if (I.auto) return; if (GL.lock) { wake(); return; } S.touching = true; S.driving = false; wake(); };
+    const onTouchStart = () => { S.kind = 'touch'; if (GL.on) glStop(); if (I.auto) return; S.touching = true; S.driving = false; wake(); };
     // trang đang trượt từ tốn (đã khoá cuộn gốc): vuốt xuống thì nối dài quãng trượt, vuốt lên thì trả quyền ngay
     const onTouchMove = (e) => {
       if (!GL.lock || !e.touches || !e.touches[0]) return;
@@ -1278,7 +1293,21 @@ class Invite {
 (function () {
   var fit = document.getElementById('fit');
   // zoom thay cho transform: trình duyệt dựng lại theo điểm ảnh thật, mép thiệp sắc, không lộ vệt
-  function size() { var k = Math.min(innerWidth / 390, innerHeight / 844); fit.style.zoom = k; }
+  // điện thoại (dọc): thiệp tràn đủ bề ngang, chiều cao theo máy (--vh, tính bằng px của thiệp) nên hai bên không hở.
+  // máy tính / máy ngang: giữ khung 390x844 ở giữa.
+  // bàn phím bật lên (đang gõ lời chúc) thì không đổi khung, tránh cả trang nhảy.
+  var lastW = 0;
+  function size() {
+    var de = document.documentElement, w = Math.min(innerWidth, de.clientWidth || innerWidth), h = innerHeight, k, H = 844, ae = document.activeElement;
+    if (lastW === w && ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName)) return;
+    lastW = w;
+    if (w <= 600 && h > w) {
+      k = w / 390; H = Math.min(900, h / k);
+      if (H < 620) { H = 620; k = h / 620; }
+    } else k = Math.min(w / 390, h / 844);
+    H = Math.round(H);
+    fit.style.zoom = k; fit.style.height = H + 'px'; fit.style.setProperty('--vh', H + 'px');
+  }
   size(); addEventListener('resize', size);
   var cdEl = document.querySelector('[data-countdown]');
   var app = new Invite({ date: cdEl ? cdEl.getAttribute('data-date') : '' });
